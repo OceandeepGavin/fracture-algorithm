@@ -13,25 +13,28 @@ def infer_body(ct,bone):
                      semantics='inferred tissue envelope, not reviewed skin segmentation')
 
 
-def constrain_shifts(labels,desired,body,spacing):
+def constrain_shifts(labels,desired,body,spacing,*,max_translation_voxels=6.,locked_ids=()):
     shape=np.asarray(labels.shape);labs=sorted(np.unique(labels[labels>0]).tolist())
     points={k:np.argwhere(labels==k) for k in labs}
-    spacing=np.asarray(spacing);limit=6.0*float(spacing.mean())
+    spacing=np.asarray(spacing);limit=float(max_translation_voxels)
+    locked_ids=set(locked_ids)
     candidates={};current={k:np.zeros(3,int) for k in labs}
     occupancy=(labels>0).astype(np.int16)
     offsets=[np.zeros(3,int)]+[np.eye(3,dtype=int)[axis]*sign for axis in range(3) for sign in (-1,1)]
     for k in labs:
-        want=np.asarray(desired[k],float)
-        want*=min(1.,limit/max(float(np.linalg.norm(want*spacing)),1e-9))
+        want=np.array(desired[k],float,copy=True)
+        want*=min(1.,limit/max(float(np.linalg.norm(want)),1e-9))
         choices={tuple(np.zeros(3,int))}
         for factor in (1.,.75,.5,.25,0.):
             for offset in offsets:
                 v=np.rint(want*factor).astype(int)+offset
-                if np.linalg.norm(v*spacing)>limit+1e-7:continue
+                if np.linalg.norm(v)>limit+1e-7:continue
                 q=points[k]+v
                 if np.any(q<0) or np.any(q>=shape):continue
                 if body[tuple(q.T)].all():choices.add(tuple(v))
         candidates[k]=[np.asarray(v,int) for v in sorted(choices)]
+        if k in locked_ids:
+            candidates[k]=[min(candidates[k],key=lambda v:float(np.sum((v-np.asarray(desired[k]))**2)))]
     occupancy[:]=0
     for k in labs:
         current[k]=min(candidates[k],key=lambda v:float(np.sum((v-np.asarray(desired[k]))**2))).copy()
@@ -52,7 +55,8 @@ def constrain_shifts(labels,desired,body,spacing):
             q=points[k]+v;occupancy[tuple(q.T)]+=1
         if not changed:break
     return current,dict(method='native_fov_and_tissue_envelope_bounded_rigid_motion',
-        maximum_translation_header_units=limit,coordinate_descent_rounds=rounds,
+        maximum_translation_voxels=limit,maximum_translation_header_units=limit*float(spacing.max()),coordinate_descent_rounds=rounds,
+        manually_controlled_ids=sorted(locked_ids),
         requested_shifts_xyz={str(k):np.asarray(desired[k]).tolist() for k in labs},
         actual_shifts_xyz={str(k):current[k].tolist() for k in labs},bone_outside_body_voxels=0)
 

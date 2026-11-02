@@ -4,7 +4,7 @@ from ._engine import original_cells, displace_native, SimulationRejected
 from ._local_merge import merge_fragments
 
 
-def generate_local_few(gray,bone,affine,original,*,seed,opening_ratio):
+def generate_local_few(gray,bone,affine,original,*,seed,opening_ratio,motion_scale=1.,max_translation_voxels=6.,fragment_shifts_xyz=None):
     fine,legacy=original_cells(gray,bone,affine,original,seed,.1)
     spacing=np.linalg.norm(affine[:3,:3],axis=0)
     try:
@@ -37,7 +37,13 @@ def generate_local_few(gray,bone,affine,original,*,seed,opening_ratio):
         shifts[int(label)]=np.rint(opening_ratio*diameter*(radial+np.array([0,0,along]))/spacing).astype(int)
     from ._anatomical_motion import infer_body,constrain_shifts
     body,body_audit=infer_body(gray,bone)
-    shifts,motion_audit=constrain_shifts(labels,shifts,body,spacing)
+    shifts={k:np.rint(v*motion_scale).astype(int) for k,v in shifts.items()}
+    manual={} if fragment_shifts_xyz is None else {int(k):np.asarray(v) for k,v in fragment_shifts_xyz.items()}
+    if set(manual)-set(shifts):raise ValueError('manual shift refers to an absent fragment ID')
+    shifts.update(manual)
+    locked=set(manual) | (set(shifts) if motion_scale==0 else set())
+    shifts,motion_audit=constrain_shifts(labels,shifts,body,spacing,max_translation_voxels=max_translation_voxels,locked_ids=locked)
+    motion_audit.update(motion_scale=float(motion_scale),manual_override=bool(manual))
     result=displace_native(gray,labels,affine,shifts)
     pad=np.asarray(result['trace']['padding_xyz']);shape=result['gray'].shape
     box=tuple(slice(int(p),int(p+n)) for p,n in zip(pad,gray.shape))

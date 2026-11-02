@@ -25,7 +25,7 @@
 ## 安装版
 
 ```bash
-pip install wheels/fracture_algorithm-0.4.0-py3-none-any.whl
+pip install wheels/fracture_algorithm-0.5.0-py3-none-any.whl
 ```
 
 ## 代码版
@@ -38,7 +38,7 @@ python examples/local_few.py --ct ct.nii.gz --mask mask.nii.gz --output output
 
 `src/fracture_algorithm/` 为独立源码。`demo_results/` 的人工 phantom 输出可无需外部 CT 查看；真实 CT 体数据不随仓库上传。`examples/synthetic_demo.py` 保留基线配方的最小运行示例，不作为局部碎块效果展示。
 
-# 骨折模拟算法接口 v0.4.0
+# 骨折模拟算法接口 v0.5.0
 
 独立 Python 包，CPU 运行，依赖 NumPy、SciPy、SimpleITK、nibabel。无需 TRWM 工程、训练模型、服务器或原数据目录。包内包含当前生成器及原始 BDRD 函数快照，运行时核对 SHA256。
 
@@ -106,3 +106,21 @@ result = simulate(ct_xyz, bone_mask_xyz, affine_ras, seed=42, recipe=0)
 - `trace.ct_reconstruction.soft_tissue_motion`：记录变形场 Jacobian 和幅度；两例未见折叠。
 
 几何评分仍如实反映碎块接触及连通问题。新版不会为了让评分变高而大幅拉开骨块，也不以评分门槛拒绝候选。部分组织是插值估计，未模拟真实创伤的出血、肿胀等生物变化。
+
+## 自己调整错位（配方6）
+
+```python
+result = simulate_files(
+    "ct.nii.gz", "mask.nii.gz", seed=20261029,
+    opening_ratio=0.25,          # 自动开口相对骨径的比例
+    motion_scale=0.6,            # 自动位移的总体倍率；0表示自动骨块保持原位
+    max_translation_voxels=3,    # 每块平移矢量的最大体素长度
+    fragment_shifts_xyz={4: [1, 0, 0]},  # 可选：手动指定第4块位移
+)
+print(result["trace"]["anatomical_motion"]["requested_shifts_xyz"])
+print(result["trace"]["anatomical_motion"]["actual_shifts_xyz"])
+```
+
+手动向量以原始 CT 的 XYZ 整数体素为单位，与解剖左右方向的对应由 affine 决定。手动指定的骨块在身体包络和最大幅度范围内时按该位移执行；越界请求会缩小到可行范围，并同时保留请求值/实际值。未手动指定的骨块仍由算法决定。先用固定 seed 生成一次即可查看 `fragment` 中的编号；后续保持该 seed 调整位移。
+
+`motion_scale=0` 且不传手动向量时，所有骨块保持原位，保留分区和窄裂缝。当前接口控制平移与开口，不支持单块旋转角度。

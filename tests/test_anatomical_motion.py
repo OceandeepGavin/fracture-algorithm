@@ -4,6 +4,22 @@ from fracture_algorithm._anatomical_motion import constrain_shifts, warp_tissue
 
 
 class AnatomicalMotionTests(unittest.TestCase):
+    def test_manual_feasible_shift_is_honored_and_zero_limit_stays_still(self):
+        labels=np.zeros((20,20,20),np.int32);labels[7:12,7:12,7:12]=1
+        body=np.ones_like(labels,bool)
+        shifts,audit=constrain_shifts(labels,{1:[2,-1,0]},body,np.ones(3),max_translation_voxels=4,locked_ids={1})
+        np.testing.assert_array_equal(shifts[1],[2,-1,0])
+        shifts,audit=constrain_shifts(labels,{1:[2,-1,0]},body,np.ones(3),max_translation_voxels=0)
+        np.testing.assert_array_equal(shifts[1],[0,0,0])
+
+    def test_manual_large_shift_is_projected_and_reported(self):
+        labels=np.zeros((12,12,12),np.int32);labels[4:8,4:8,4:8]=1
+        body=np.ones_like(labels,bool)
+        shifts,audit=constrain_shifts(labels,{1:[20,0,0]},body,np.ones(3),max_translation_voxels=3,locked_ids={1})
+        self.assertLessEqual(np.linalg.norm(shifts[1]),3)
+        self.assertEqual(audit['requested_shifts_xyz']['1'],[20,0,0])
+        self.assertNotEqual(audit['actual_shifts_xyz']['1'],[20,0,0])
+
     def test_fragments_stay_inside_tissue_and_native_fov(self):
         shape=(24,24,32);x,y,z=np.indices(shape)
         body=((x-12)**2+(y-12)**2<10**2)

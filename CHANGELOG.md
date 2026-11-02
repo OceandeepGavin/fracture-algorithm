@@ -1,3 +1,9 @@
+# 0.5.0
+
+- Expose motion scale, maximum translation in native voxels and per-fragment XYZ translation targets.
+- Honor feasible manual targets; report requested and anatomy-bounded actual values.
+- Zero automatic scale keeps fragments still, with optional manual overrides.
+
 # 0.4.0
 
 - Constrain rigid fragments to native FOV and inferred tissue envelope.

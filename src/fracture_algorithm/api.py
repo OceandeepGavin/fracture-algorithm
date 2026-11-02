@@ -17,7 +17,7 @@ def _sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35):
+def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35, motion_scale=1., max_translation_voxels=6., fragment_shifts_xyz=None):
     """Return a candidate and heuristic confidence; quality never gates output.
 
     Arrays use XYZ order, affine maps voxel indices to RAS header coordinates.
@@ -40,6 +40,16 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35):
     if not isinstance(recipe,(int,np.integer)) or recipe not in (0,1,2,3,5,6):
         raise ValueError('recipe must be 0,1,2,3,5 or 6')
     if not np.isfinite(opening_ratio) or opening_ratio<0:raise ValueError('nonnegative opening ratio required')
+    for name,value in [('motion_scale',motion_scale),('max_translation_voxels',max_translation_voxels)]:
+        if not np.isscalar(value) or not np.isfinite(value) or value<0:raise ValueError(name+' must be finite and nonnegative')
+    if fragment_shifts_xyz is not None:
+        if not isinstance(fragment_shifts_xyz,dict):raise ValueError('fragment_shifts_xyz must map IDs to integer XYZ vectors')
+        for key,vector in fragment_shifts_xyz.items():
+            v=np.asarray(vector)
+            if v.shape!=(3,) or not np.isfinite(v).all() or not np.array_equal(v,np.rint(v)):
+                raise ValueError('manual shifts require finite integer XYZ voxel vectors')
+    if recipe!=6 and (motion_scale!=1 or max_translation_voxels!=6 or fragment_shifts_xyz is not None):
+        raise ValueError('motion controls apply to recipe 6')
     gray=np.array(gray,dtype=np.float32,copy=True);mask=mask.astype(bool,copy=True)
     if not np.isfinite(gray).all():raise ValueError('gray exceeds float32 range')
     if not mask.any() or mask.all():raise SimulationRejected('bone and surrounding background required')
@@ -50,7 +60,7 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35):
     try:
         if recipe==6:
             from ._local_few import generate_local_few
-            result=generate_local_few(gray,mask,a,ROOT/'legacy/FractureSimulation.original.py',seed=int(seed),opening_ratio=opening_ratio)
+            result=generate_local_few(gray,mask,a,ROOT/'legacy/FractureSimulation.original.py',seed=int(seed),opening_ratio=opening_ratio,motion_scale=motion_scale,max_translation_voxels=max_translation_voxels,fragment_shifts_xyz=fragment_shifts_xyz)
         else:
             result=generate_fracture(gray,mask,a,ROOT/'legacy/FractureSimulation.original.py',seed=int(seed),recipe=int(recipe))
     except SimulationRejected as error:
@@ -86,7 +96,7 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35):
     result['confidence']=dict(score=float(np.prod(list(components.values()))),components=components,
         method='geometric_quality_product_v1',range=[0,1],calibrated_probability=False,
         interpretation='heuristic geometry quality, not clinical realism probability',messages=messages)
-    result['metadata']=dict(schema='fracture_algorithm.result.v2',version='0.4.0',status=status,
+    result['metadata']=dict(schema='fracture_algorithm.result.v2',version='0.5.0',status=status,
         seed=int(seed),recipe=int(recipe),axis_order='XYZ',affine_convention='RAS',
         intensity_rule='native CT samples retained; warped/inpainted soft tissue explicitly marked; moved bone samples exact',
         coordinate_units='input header units, unverified',source_shape=list(gray.shape),
@@ -97,14 +107,14 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35):
     return result
 
 
-def simulate_files(ct_path, mask_path, *, seed=0, recipe=6, bind_zero_origin_mask=False, opening_ratio=.35):
+def simulate_files(ct_path, mask_path, *, seed=0, recipe=6, bind_zero_origin_mask=False, opening_ratio=.35, motion_scale=1., max_translation_voxels=6., fragment_shifts_xyz=None):
     """Read aligned NIfTI inputs. Explicit index binding permits zero-origin masks."""
     ct=nib.load(ct_path,mmap=False);mask=nib.load(mask_path,mmap=False)
     if not np.allclose(ct.affine,mask.affine,atol=1e-5,rtol=1e-5):
         if not (bind_zero_origin_mask and np.allclose(mask.affine[:3,3],0,atol=1e-5)
                 and np.allclose(ct.affine[:3,:3],mask.affine[:3,:3],atol=1e-5,rtol=1e-5)):
             raise ValueError('CT/mask affine mismatch; explicit verified index binding required')
-    result=simulate(ct.get_fdata(dtype=np.float32),mask.get_fdata(dtype=np.float32),ct.affine,seed=seed,recipe=recipe,opening_ratio=opening_ratio)
+    result=simulate(ct.get_fdata(dtype=np.float32),mask.get_fdata(dtype=np.float32),ct.affine,seed=seed,recipe=recipe,opening_ratio=opening_ratio,motion_scale=motion_scale,max_translation_voxels=max_translation_voxels,fragment_shifts_xyz=fragment_shifts_xyz)
     result['metadata']['inputs']={
         'ct_path':str(ct_path),'mask_path':str(mask_path),'ct_sha256':_sha(ct_path),
         'mask_sha256':_sha(mask_path),'source_header_units':list(ct.header.get_xyzt_units()),
