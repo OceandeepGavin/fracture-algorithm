@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fracture-algorithm"
+version = "0.3.0"
+description = "Seeded native CT fracture simulation with geometry QC"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "SimpleITK", "nibabel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fracture_algorithm = ["legacy/*.py", "provenance.json"]

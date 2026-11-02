@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "schema": "fracture_algorithm.result.v2",
+    "version": "0.2.0",
+    "status": "candidate",
+    "seed": 20261030,
+    "recipe": 0,
+    "axis_order": "XYZ",
+    "affine_convention": "RAS",
+    "intensity_rule": "native float32 samples; no normalization",
+    "coordinate_units": "input header units, unverified",
+    "source_shape": [
+      32,
+      24,
+      56
+    ],
+    "source_affine": [
+      [
+        0.7,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.9,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.2,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_bone_voxels": 6670,
+    "actual_fragments": 2,
+    "gap_provenance": {
+      "method": "transported_original_adjacent_fragment_faces_integer_line_sweep_v1",
+      "paired_source_faces": 145,
+      "paired_fragment_distance_fallback": false,
+      "gap_semantics": "procedural geometric cut separation proxy, not future healing gold"
+    },
+    "healing_trajectory_labels": false,
+    "algorithm_provenance": {
+      "bundled_sha256": {
+        "_engine.py": "227b02ef295afb03341a0ce0b4a534514f8decdb6388a856f65398467f3fc4af",
+        "legacy/FractureSimulation.original.py": "472087d616edaca9f5761e6e308451bc48839186c4cc4703a26f86fb7841a8fa",
+        "_interfaces.py": "443fcb06cd2787da974f56855d32a8a0189c0937b7ee76da30b3676dd59d4501"
+      },
+      "snapshot_sources": {
+        "longbone_augmentation.py": "2c5f78a90fccb8ee15307facc124aa26b05a522fb2175c626f078cf1f4561662",
+        "FractureSimulation.py": "472087d616edaca9f5761e6e308451bc48839186c4cc4703a26f86fb7841a8fa",
+        "export_n2_multisource.py": "2ccc1b4ba8d3aaf108d4493024230ed6a0018cd7bd263cbf179f6cb49ae67831"
+      },
+      "adaptations": [
+        "Quality gates replaced with diagnostic candidates and heuristic scoring; overlap uses documented last-wins composition."
+      ]
+    },
+    "example_source": "procedural cylindrical bone phantom"
+  },
+  "trace": {
+    "schema": "trwm.online_longbone_fracture.v1",
+    "padding_xyz": [
+      2,
+      2,
+      5
+    ],
+    "integer_shifts_xyz": {
+      "1": [
+        0,
+        0,
+        3
+      ],
+      "2": [
+        0,
+        0,
+        -3
+      ]
+    },
+    "source_bone_voxels": 6670,
+    "output_bone_voxels": 6670,
+    "collision_voxels": 0,
+    "clipped_source_voxels": 0,
+    "cross_fragment26contacts": 0,
+    "fragments": 2,
+    "source_spacing_preserved": true,
+    "background_rule": "all original nonbone CT retained except moved-bone occupancy; vacated bone replaced with nearest original nonbone sample; padding edge extension",
+    "bone_gray_samples_preserved": true,
+    "overlap_composition": "last fragment wins; overlap explicitly retained in collision_mask",
+    "vacancy_semantics": "vacated original support, not pure interfragment-gap truth",
+    "original_sha256": "472087d616edaca9f5761e6e308451bc48839186c4cc4703a26f86fb7841a8fa",
+    "original_bdrd_ast_unchanged": true,
+    "level": 0.1,
+    "debug_writes_intercepted": true,
+    "original_connected_cells": 4,
+    "source_components6": 1,
+    "restored_original_watershed_line_voxels": 435,
+    "new_plane_surfaces": false,
+    "source_voxels_dropped": 0,
+    "agglomeration": "connected original-cell graph territories; no new plane generator",
+    "seed": 20261030,
+    "recipe": 0,
+    "opening_multiplier": 1.0,
+    "rejected_motion_attempts": []
+  },
+  "qc": {
+    "collision_voxels": 0,
+    "clipped_source_voxels": 0,
+    "cross_fragment26contacts": 0,
+    "source_bone_voxels": 6670,
+    "output_bone_voxels": 6670,
+    "gap_disjoint_bone": true,
+    "fracture_surface_within_bone": true
+  },
+  "confidence": {
+    "score": 1.0,
+    "components": {
+      "generation": 1.0,
+      "coverage": 1.0,
+      "nonoverlap": 1.0,
+      "separation": 1.0,
+      "connectivity": 1.0,
+      "opened_interface": 1.0
+    },
+    "method": "geometric_quality_product_v1",
+    "range": [
+      0,
+      1
+    ],
+    "calibrated_probability": false,
+    "interpretation": "heuristic geometry quality, not clinical realism probability",
+    "messages": []
+  },
+  "result_npz_sha256": "0772cca728127b9197f4bc399afae8d4a3228c783c09767f53beab399b1a2265"
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "case": "F_110_1",
+    "recipe": 6,
+    "seed": 20261029,
+    "opening_ratio": 0.35,
+    "fragments": 6,
+    "confidence": {
+      "score": 0.8810022256991119,
+      "components": {
+        "generation": 1.0,
+        "coverage": 1.0,
+        "nonoverlap": 1.0,
+        "separation": 0.8810022256991119,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "background_max_abs_error": 0.0,
+    "moved_gray_max_abs_error": 0.0,
+    "source_tissue_voxels_verified": 428089,
+    "qc": {
+      "collision_voxels": 0,
+      "clipped_source_voxels": 0,
+      "cross_fragment26contacts": 108,
+      "source_bone_voxels": 79958,
+      "output_bone_voxels": 79958,
+      "gap_disjoint_bone": true,
+      "fracture_surface_within_bone": true
+    }
+  },
+  {
+    "case": "F_T_138_1",
+    "recipe": 6,
+    "seed": 20261029,
+    "opening_ratio": 0.55,
+    "fragments": 7,
+    "confidence": {
+      "score": 0.9904313545374517,
+      "components": {
+        "generation": 1.0,
+        "coverage": 1.0,
+        "nonoverlap": 1.0,
+        "separation": 0.9904313545374517,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "background_max_abs_error": 0.0,
+    "moved_gray_max_abs_error": 0.0,
+    "source_tissue_voxels_verified": 410174,
+    "qc": {
+      "collision_voxels": 0,
+      "clipped_source_voxels": 0,
+      "cross_fragment26contacts": 10,
+      "source_bone_voxels": 103508,
+      "output_bone_voxels": 103508,
+      "gap_disjoint_bone": true,
+      "fracture_surface_within_bone": true
+    }
+  }
+]

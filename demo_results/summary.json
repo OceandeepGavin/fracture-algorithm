@@ -1,0 +1,175 @@
+[
+  {
+    "case": "phantom_r0",
+    "source": "procedural phantom",
+    "recipe": 0,
+    "seed": 20261030,
+    "fragments": 2,
+    "confidence": {
+      "score": 1.0,
+      "components": {
+        "generation": 1.0,
+        "coverage": 1.0,
+        "nonoverlap": 1.0,
+        "separation": 1.0,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "qc": {
+      "collision_voxels": 0,
+      "clipped_source_voxels": 0,
+      "cross_fragment26contacts": 0,
+      "source_bone_voxels": 6670,
+      "output_bone_voxels": 6670,
+      "gap_disjoint_bone": true,
+      "fracture_surface_within_bone": true
+    }
+  },
+  {
+    "case": "phantom_r2",
+    "source": "procedural phantom",
+    "recipe": 2,
+    "seed": 20261030,
+    "fragments": 4,
+    "confidence": {
+      "score": 1.0,
+      "components": {
+        "generation": 1.0,
+        "coverage": 1.0,
+        "nonoverlap": 1.0,
+        "separation": 1.0,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "qc": {
+      "collision_voxels": 0,
+      "clipped_source_voxels": 0,
+      "cross_fragment26contacts": 0,
+      "source_bone_voxels": 6670,
+      "output_bone_voxels": 6670,
+      "gap_disjoint_bone": true,
+      "fracture_surface_within_bone": true
+    }
+  },
+  {
+    "case": "phantom_r5",
+    "source": "procedural phantom",
+    "recipe": 5,
+    "seed": 20261030,
+    "fragments": 3,
+    "confidence": {
+      "score": 1.0,
+      "components": {
+        "generation": 1.0,
+        "coverage": 1.0,
+        "nonoverlap": 1.0,
+        "separation": 1.0,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "qc": {
+      "collision_voxels": 0,
+      "clipped_source_voxels": 0,
+      "cross_fragment26contacts": 0,
+      "source_bone_voxels": 6670,
+      "output_bone_voxels": 6670,
+      "gap_disjoint_bone": true,
+      "fracture_surface_within_bone": true
+    }
+  },
+  {
+    "case": "Femur-derived example",
+    "source": "real-CT-derived simulation; rendered only",
+    "recipe": 5,
+    "fragments": 3,
+    "confidence": {
+      "score": 1.0,
+      "components": {
+        "generation": 1.0,
+        "coverage": 1.0,
+        "nonoverlap": 1.0,
+        "separation": 1.0,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "qc": {
+      "collision_voxels": 0,
+      "clipped_source_voxels": 0,
+      "cross_fragment26contacts": 0,
+      "source_bone_voxels": 79958,
+      "output_bone_voxels": 79958,
+      "gap_disjoint_bone": true,
+      "fracture_surface_within_bone": true
+    }
+  },
+  {
+    "case": "Tibia-derived example",
+    "source": "real-CT-derived simulation; rendered only",
+    "recipe": 0,
+    "fragments": 2,
+    "confidence": {
+      "score": 0.8386814481603901,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9999613556440082,
+        "nonoverlap": 0.9999613556440082,
+        "separation": 0.8387462725269026,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "qc": {
+      "collision_voxels": 4,
+      "clipped_source_voxels": 0,
+      "cross_fragment26contacts": 199,
+      "source_bone_voxels": 103508,
+      "output_bone_voxels": 103504,
+      "gap_disjoint_bone": true,
+      "fracture_surface_within_bone": true
+    }
+  }
+]

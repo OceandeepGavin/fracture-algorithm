@@ -1,0 +1,17 @@
+{
+  "bundled_sha256": {
+    "_engine.py": "227b02ef295afb03341a0ce0b4a534514f8decdb6388a856f65398467f3fc4af",
+    "legacy/FractureSimulation.original.py": "472087d616edaca9f5761e6e308451bc48839186c4cc4703a26f86fb7841a8fa",
+    "_interfaces.py": "443fcb06cd2787da974f56855d32a8a0189c0937b7ee76da30b3676dd59d4501",
+    "_local_few.py": "b95c4878cc56b438d8154d9c9cd98efa6c7f7b632a786f04b9802e537c378823",
+    "_local_merge.py": "a35deaf69378052a058f517d59fce877bc9438dbea7fd699244da9885ab91518"
+  },
+  "snapshot_sources": {
+    "longbone_augmentation.py": "2c5f78a90fccb8ee15307facc124aa26b05a522fb2175c626f078cf1f4561662",
+    "FractureSimulation.py": "472087d616edaca9f5761e6e308451bc48839186c4cc4703a26f86fb7841a8fa",
+    "export_n2_multisource.py": "2ccc1b4ba8d3aaf108d4493024230ed6a0018cd7bd263cbf179f6cb49ae67831"
+  },
+  "adaptations": [
+    "Quality gates replaced with diagnostic candidates and heuristic scoring; overlap uses documented last-wins composition."
+  ]
+}
