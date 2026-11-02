@@ -4,3 +4,7 @@ __pycache__/
 build/
 .venv/
 demo_output/
+
+# Local intermediate image diagnostics
+docs/images/*_ct_repair_comparison.png
+demo_results/ct_repair_metrics.json

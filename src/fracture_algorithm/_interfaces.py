@@ -15,6 +15,8 @@ def cut_geometry(generated):
         if (xyz<0).any() or (xyz>=np.asarray(ids.shape)).any():raise ValueError('inverse fragment transform out of grid')
         if before[tuple(xyz.T)].any():raise ValueError('inverse fragment transform collision')
         before[tuple(xyz.T)]=label
+    if 'source_fragment_id_before_crack' in generated:
+        before=np.asarray(generated['source_fragment_id_before_crack'])
     gap=np.zeros(ids.shape,bool);surface=np.zeros_like(gap);pairs=0
     for axis in range(3):
         left=[slice(None)]*3;right=left.copy();left[axis]=slice(None,-1);right[axis]=slice(1,None)
@@ -29,7 +31,14 @@ def cut_geometry(generated):
             active=j<=steps
             xyz=np.rint(u[active]+(v[active]-u[active])*np.minimum(1,j/np.maximum(steps[active],1))[:,None]).astype(int)
             gap[tuple(xyz.T)]=True
+    if 'source_crack_mask' in generated:
+        source_crack=np.asarray(generated['source_crack_mask'],bool)
+        for label,shift in shifts.items():
+            xyz=np.argwhere(source_crack&(before==label))+shift
+            valid=np.all((xyz>=0)&(xyz<np.asarray(ids.shape)),axis=1)
+            gap[tuple(xyz[valid].T)]=True
     gap&=ids==0
+    surface&=ids>0
     fallback=False
     if not gap.any() and pairs:
         # A wedge tip can put the paired source faces on opposite sides of a

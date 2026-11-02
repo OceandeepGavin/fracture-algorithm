@@ -59,6 +59,12 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35):
         result=dict(gray=gray.copy(),bone=mask.copy(),fragment=labels,vacancy=np.zeros_like(mask),affine=a.copy(),
             trace=dict(source_bone_voxels=int(mask.sum()),output_bone_voxels=int(mask.sum()),
                 collision_voxels=0,clipped_source_voxels=0,cross_fragment26contacts=0))
+    if status=='candidate':
+        from ._ct_reconstruction import reconstruct_ct
+        reconstruction=reconstruct_ct(gray,mask,result,a)
+        result['trace']['ct_reconstruction']=reconstruction.pop('reconstruction')
+        result['trace']['background_rule']='skin-anchored local tissue motion and harmonic vacancy reconstruction; no boundary-plane repetition'
+        result.update(reconstruction)
     try:
         result['gap'],result['fracture_surface'],cut_trace=cut_geometry(result)
     except (ValueError,KeyError) as error:
@@ -80,9 +86,9 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35):
     result['confidence']=dict(score=float(np.prod(list(components.values()))),components=components,
         method='geometric_quality_product_v1',range=[0,1],calibrated_probability=False,
         interpretation='heuristic geometry quality, not clinical realism probability',messages=messages)
-    result['metadata']=dict(schema='fracture_algorithm.result.v2',version='0.3.0',status=status,
+    result['metadata']=dict(schema='fracture_algorithm.result.v2',version='0.4.0',status=status,
         seed=int(seed),recipe=int(recipe),axis_order='XYZ',affine_convention='RAS',
-        intensity_rule='native float32 samples; no normalization',
+        intensity_rule='native CT samples retained; warped/inpainted soft tissue explicitly marked; moved bone samples exact',
         coordinate_units='input header units, unverified',source_shape=list(gray.shape),
         source_affine=a.tolist(),source_bone_voxels=int(mask.sum()),
         actual_fragments=int(len(np.unique(result['fragment'][result['bone']]))),

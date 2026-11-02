@@ -1,0 +1,252 @@
+[
+  {
+    "case": "F_110_1",
+    "fragments": 6,
+    "confidence": {
+      "score": 0.126702032460133,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9845418844893569,
+        "nonoverlap": 1.0,
+        "separation": 0.25738271668522944,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_inferred_body_voxels": 0,
+    "previous_bone_outside_inferred_body_voxels": 29555,
+    "native_fov_preserved": true,
+    "unaffected_tissue_max_abs_error": 0.0,
+    "moved_bone_max_abs_error": 0.0,
+    "motion": {
+      "method": "native_fov_and_tissue_envelope_bounded_rigid_motion",
+      "maximum_translation_header_units": 2.135935962200165,
+      "coordinate_descent_rounds": 3,
+      "requested_shifts_xyz": {
+        "1": [
+          0,
+          0,
+          -12
+        ],
+        "2": [
+          0,
+          0,
+          12
+        ],
+        "3": [
+          1,
+          -7,
+          -6
+        ],
+        "4": [
+          2,
+          7,
+          -2
+        ],
+        "5": [
+          -2,
+          -7,
+          2
+        ],
+        "6": [
+          -6,
+          -3,
+          6
+        ]
+      },
+      "actual_shifts_xyz": {
+        "1": [
+          1,
+          0,
+          0
+        ],
+        "2": [
+          0,
+          1,
+          0
+        ],
+        "3": [
+          0,
+          1,
+          0
+        ],
+        "4": [
+          1,
+          4,
+          0
+        ],
+        "5": [
+          0,
+          1,
+          0
+        ],
+        "6": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bone_outside_body_voxels": 0
+    },
+    "reconstruction": {
+      "method": "local_physical_harmonic_inpainting_v1",
+      "solver": {
+        "iterations": 94,
+        "solver_info": 0,
+        "relative_residual": 8.729135025042437e-07
+      },
+      "source_envelope_voxels": 79959,
+      "inpainted_voxels": 5121,
+      "unknown_padding_voxels": 0,
+      "outside_value": 0.0,
+      "padding_rule": "constant unobserved background; image_confidence=0",
+      "tissue_rule": "original CT outside source envelope and local soft-tissue warp unchanged except moved bone occupancy",
+      "inpainting_rule": "physical Laplace interpolation from surrounding CT; estimated tissue",
+      "confidence_rule": "distance-based relative image support, not calibrated probability",
+      "soft_tissue_motion": {
+        "method": "smooth_fragment_weighted_motion_skin_anchored",
+        "minimum_backward_jacobian": 0.4299749732017517,
+        "maximum_displacement_voxels": 2.054452419281006
+      }
+    },
+    "runtime_seconds": 3.875
+  },
+  {
+    "case": "F_T_138_1",
+    "fragments": 7,
+    "confidence": {
+      "score": 0.16968204867815365,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814700313019283,
+        "nonoverlap": 1.0,
+        "separation": 0.17288561368814181,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_inferred_body_voxels": 0,
+    "previous_bone_outside_inferred_body_voxels": 58765,
+    "native_fov_preserved": true,
+    "unaffected_tissue_max_abs_error": 0.0,
+    "moved_bone_max_abs_error": 0.0,
+    "motion": {
+      "method": "native_fov_and_tissue_envelope_bounded_rigid_motion",
+      "maximum_translation_header_units": 2.135935962200165,
+      "coordinate_descent_rounds": 3,
+      "requested_shifts_xyz": {
+        "1": [
+          0,
+          0,
+          -22
+        ],
+        "2": [
+          0,
+          0,
+          22
+        ],
+        "3": [
+          2,
+          13,
+          -11
+        ],
+        "4": [
+          -5,
+          -12,
+          -6
+        ],
+        "5": [
+          0,
+          -13,
+          0
+        ],
+        "6": [
+          5,
+          12,
+          6
+        ],
+        "7": [
+          -4,
+          -13,
+          11
+        ]
+      },
+      "actual_shifts_xyz": {
+        "1": [
+          0,
+          1,
+          0
+        ],
+        "2": [
+          0,
+          0,
+          0
+        ],
+        "3": [
+          0,
+          1,
+          0
+        ],
+        "4": [
+          0,
+          -1,
+          0
+        ],
+        "5": [
+          0,
+          -1,
+          0
+        ],
+        "6": [
+          0,
+          1,
+          0
+        ],
+        "7": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "bone_outside_body_voxels": 0
+    },
+    "reconstruction": {
+      "method": "local_physical_harmonic_inpainting_v1",
+      "solver": {
+        "iterations": 105,
+        "solver_info": 0,
+        "relative_residual": 9.350578235452595e-07
+      },
+      "source_envelope_voxels": 103508,
+      "inpainted_voxels": 3910,
+      "unknown_padding_voxels": 0,
+      "outside_value": 0.0,
+      "padding_rule": "constant unobserved background; image_confidence=0",
+      "tissue_rule": "original CT outside source envelope and local soft-tissue warp unchanged except moved bone occupancy",
+      "inpainting_rule": "physical Laplace interpolation from surrounding CT; estimated tissue",
+      "confidence_rule": "distance-based relative image support, not calibrated probability",
+      "soft_tissue_motion": {
+        "method": "smooth_fragment_weighted_motion_skin_anchored",
+        "minimum_backward_jacobian": 0.6145650744438171,
+        "maximum_displacement_voxels": 1.0
+      }
+    },
+    "runtime_seconds": 4.3439999999827705
+  }
+]

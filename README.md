@@ -1,29 +1,31 @@
 # Fracture Algorithm
 
-独立 CPU 骨折模拟接口，默认使用**两端主骨段＋局部不规则碎块**。同时输出完整 CT 灰度、碎块标签、断口间隙和 0–1 几何质量评分。周围组织灰度保留，CT 与标签使用相同整数位移。
+独立 CPU 骨折模拟接口，默认使用**两端主骨段＋局部不规则碎块**。同时输出完整 CT 灰度、碎块标签、断口间隙和 0–1 几何质量评分。未受影响的组织保留原灰度；邻近组织连续形变，骨块 CT 与标签使用相同位移。
 
-## 用户确认的形态参考
+## 当前 CT 结果：原始、旧版、新版及标签
 
-![Femur: two main ends plus four local pieces](docs/images/F_110_1_local_few.png)
+![Femur CT before and after](docs/images/F_110_1_anatomical_ct.png)
 
-![Tibia: two main ends plus five local pieces](docs/images/F_T_138_1_local_few.png)
+![Tibia CT before and after](docs/images/F_T_138_1_anatomical_ct.png)
 
-以上是经典 local-few 版本的原始展示（原骨、实际分块、移位结果及局部放大）。该版本的分区/开口策略已接入默认 recipe=6。下方是当前 API 从原生 CT 重新生成的完整灰度图，具体标签边界不宣称与历史缓存逐体素相同。
+每行从左到右为原始 CT、旧版过度移位的结果、新版结果和标签叠加。上下为两个正交切面。两例保留6/7组碎块，骨块均在由 CT 推定的身体包络内，输出网格与原 CT 一致。完整测量见 `demo_results/anatomical_ct_metrics.json`。
 
-## 当前 API：含周围组织的 CT
+新版的位移由组织可用空间限制，皮肤边缘固定，骨周围组织随骨块做平滑形变。沿原始分水岭保留窄裂缝，移走区域用局部三维调和插值修复。不再拉长边缘切片或最近邻盖章。
 
-![Native CT femur simulation](docs/images/F_110_1_native_ct.png)
+[打开静态对照页面](docs/index.html)
 
-![Native CT tibia simulation](docs/images/F_T_138_1_native_ct.png)
+<details><summary>早期纯骨几何参考</summary>
 
-每行左为原始 CT，中为模拟 CT，右为 CT 上的碎块标签叠加；上下为同一网格的两个正交切面。股骨生成2＋4块，胫骨生成2＋5块。实例参数、评分及灰度回放测量见 `demo_results/local_few_ct_metrics.json`。
+![Historical femur local fragments](docs/images/F_110_1_local_few.png)
 
-[打开完整静态结果页](docs/index.html)
+![Historical tibia local fragments](docs/images/F_T_138_1_local_few.png)
+
+</details>
 
 ## 安装版
 
 ```bash
-pip install wheels/fracture_algorithm-0.3.0-py3-none-any.whl
+pip install wheels/fracture_algorithm-0.4.0-py3-none-any.whl
 ```
 
 ## 代码版
@@ -36,7 +38,7 @@ python examples/local_few.py --ct ct.nii.gz --mask mask.nii.gz --output output
 
 `src/fracture_algorithm/` 为独立源码。`demo_results/` 的人工 phantom 输出可无需外部 CT 查看；真实 CT 体数据不随仓库上传。`examples/synthetic_demo.py` 保留基线配方的最小运行示例，不作为局部碎块效果展示。
 
-# 骨折模拟算法接口 v0.3.0
+# 骨折模拟算法接口 v0.4.0
 
 独立 Python 包，CPU 运行，依赖 NumPy、SciPy、SimpleITK、nibabel。无需 TRWM 工程、训练模型、服务器或原数据目录。包内包含当前生成器及原始 BDRD 函数快照，运行时核对 SHA256。
 
@@ -82,7 +84,7 @@ result = simulate(ct_xyz, bone_mask_xyz, affine_ras, seed=42, recipe=0)
 | affine | 输出 XYZ 网格的 RAS affine，包含补边位移修正 |
 | qc / trace / metadata | 碰撞、裁切、26 接触检查、变换、实际块数、算法哈希 |
 
-输出会补边以容纳位移，空间采样与原始方向保持。原非骨背景保留，骨移走的位置使用最近原非骨灰度填充，新增视野使用边界背景延拓。gap 由原成对断口面随变换分离后的空格点估计，不是未来愈合域。
+默认配方6保留原 CT 网格与身体包络，不把骨块移出观察到的身体区域。移动后的小空区用局部调和插值修复，周围组织采用皮肤边缘固定的平滑位移场；修复和变形范围单独输出。其他基线配方如需要补边，未知视野使用常量背景并把图像置信度标为0，不复制边缘切片。gap 由原成对断口面随变换分离后的空格点估计，不是未来愈合域。
 
 `save_result` 创建新目录，写入 `result.npz` 和 `metadata.json`，拒绝覆盖。NPZ 包含全部数组，可用 `numpy.load(..., allow_pickle=False)` 读取。JSON 保留输入文件与算法 SHA、seed、recipe、QC。强度单位、长度单位沿用输入，算法不把它们自动认定为校准 HU 或毫米。
 
@@ -93,3 +95,14 @@ result = simulate(ct_xyz, bone_mask_xyz, affine_ras, seed=42, recipe=0)
 `confidence.components` 分别记录生成状态、骨量覆盖、非重叠比例、分离程度、连通程度、断口间隙是否形成，总分为这些分量的乘积；`confidence.messages` 记录无法生成断裂或无法提取 gap 的原因。评分公式版本为 `geometric_quality_product_v1`。
 
 输入文件打不开、数组维度或 affine 无效等接口参数错误仍抛出异常；几何质量低则返回结果与低分。包内 SHA 是版本完整性校验，不作为模拟结果筛选。
+
+## 图像与身体包络字段
+
+- `body_mask`：从原生 CT 自动推定的身体包络，算法定位信息，不是人工确认的皮肤分割。
+- `inpainted_region_mask`：骨移走后估计填充的区域。
+- `soft_tissue_warp_mask` / `soft_tissue_displacement_xyz`：局部软组织变形范围及位移场，单位为 XYZ 体素，回采样采用 x-u(x)。
+- `image_confidence`：逐体素的相对图像支持程度，修复区域较低；不是校准概率。
+- `trace.cut_interface_voxels`：为窄裂缝移除的源骨体素数。两例约1.5–1.9%，不宣称骨量完全不变。
+- `trace.ct_reconstruction.soft_tissue_motion`：记录变形场 Jacobian 和幅度；两例未见折叠。
+
+几何评分仍如实反映碎块接触及连通问题。新版不会为了让评分变高而大幅拉开骨块，也不以评分门槛拒绝候选。部分组织是插值估计，未模拟真实创伤的出血、肿胀等生物变化。
