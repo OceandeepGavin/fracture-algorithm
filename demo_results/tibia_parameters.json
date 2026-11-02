@@ -1,0 +1,289 @@
+[
+  {
+    "preset": "fixed",
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 0,
+      "max_translation_voxels": 6
+    },
+    "status": "candidate",
+    "fragment_groups": 7,
+    "actual_shifts_xyz": {
+      "1": [
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        0,
+        0
+      ],
+      "5": [
+        0,
+        0,
+        0
+      ],
+      "6": [
+        0,
+        0,
+        0
+      ],
+      "7": [
+        0,
+        0,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 0.0,
+    "confidence": {
+      "score": 0.14084136041746384,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814700313019283,
+        "nonoverlap": 1.0,
+        "separation": 0.14350041868383548,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  },
+  {
+    "preset": "small",
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 0.5,
+      "max_translation_voxels": 2
+    },
+    "status": "candidate",
+    "fragment_groups": 7,
+    "actual_shifts_xyz": {
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        0,
+        -1,
+        0
+      ],
+      "5": [
+        0,
+        -1,
+        0
+      ],
+      "6": [
+        0,
+        1,
+        0
+      ],
+      "7": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 1.0,
+    "confidence": {
+      "score": 0.16968204867815365,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814700313019283,
+        "nonoverlap": 1.0,
+        "separation": 0.17288561368814181,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  },
+  {
+    "preset": "auto",
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 1,
+      "max_translation_voxels": 6
+    },
+    "status": "candidate",
+    "fragment_groups": 7,
+    "actual_shifts_xyz": {
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        -1,
+        0,
+        0
+      ],
+      "5": [
+        -1,
+        0,
+        0
+      ],
+      "6": [
+        0,
+        1,
+        0
+      ],
+      "7": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 1.0,
+    "confidence": {
+      "score": 0.16648421521841733,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814700313019283,
+        "nonoverlap": 1.0,
+        "separation": 0.16962740573706014,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  },
+  {
+    "preset": "manual",
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 0,
+      "max_translation_voxels": 3,
+      "fragment_shifts_xyz": {
+        "4": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "status": "candidate",
+    "fragment_groups": 7,
+    "actual_shifts_xyz": {
+      "1": [
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        1,
+        0,
+        0
+      ],
+      "5": [
+        0,
+        0,
+        0
+      ],
+      "6": [
+        0,
+        0,
+        0
+      ],
+      "7": [
+        0,
+        0,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 1.0,
+    "confidence": {
+      "score": 0.13676481674941574,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814700313019283,
+        "nonoverlap": 1.0,
+        "separation": 0.13934691064178092,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  }
+]

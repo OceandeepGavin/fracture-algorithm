@@ -1,0 +1,269 @@
+[
+  {
+    "preset": "fixed",
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 0,
+      "max_translation_voxels": 6
+    },
+    "status": "candidate",
+    "fragment_groups": 6,
+    "actual_shifts_xyz": {
+      "1": [
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        0,
+        0
+      ],
+      "5": [
+        0,
+        0,
+        0
+      ],
+      "6": [
+        0,
+        0,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 0.0,
+    "confidence": {
+      "score": 0.0837186647892836,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9845418844893569,
+        "nonoverlap": 1.0,
+        "separation": 0.17006623305356922,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  },
+  {
+    "preset": "small",
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 0.5,
+      "max_translation_voxels": 2
+    },
+    "status": "candidate",
+    "fragment_groups": 6,
+    "actual_shifts_xyz": {
+      "1": [
+        1,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        1,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        2,
+        0
+      ],
+      "5": [
+        -1,
+        0,
+        0
+      ],
+      "6": [
+        -1,
+        -1,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 2.0,
+    "confidence": {
+      "score": 0.14191406052827032,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9845418844893569,
+        "nonoverlap": 1.0,
+        "separation": 0.2882844554691049,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  },
+  {
+    "preset": "auto",
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 1,
+      "max_translation_voxels": 6
+    },
+    "status": "candidate",
+    "fragment_groups": 6,
+    "actual_shifts_xyz": {
+      "1": [
+        1,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        1,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        1,
+        4,
+        0
+      ],
+      "5": [
+        0,
+        1,
+        0
+      ],
+      "6": [
+        0,
+        0,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 4.123105625617661,
+    "confidence": {
+      "score": 0.126702032460133,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9845418844893569,
+        "nonoverlap": 1.0,
+        "separation": 0.25738271668522944,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  },
+  {
+    "preset": "manual",
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "opening_ratio": 0.35,
+      "motion_scale": 0,
+      "max_translation_voxels": 3,
+      "fragment_shifts_xyz": {
+        "4": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "status": "candidate",
+    "fragment_groups": 6,
+    "actual_shifts_xyz": {
+      "1": [
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        1,
+        0,
+        0
+      ],
+      "5": [
+        0,
+        0,
+        0
+      ],
+      "6": [
+        0,
+        0,
+        0
+      ]
+    },
+    "actual_max_translation_voxels": 1.0,
+    "confidence": {
+      "score": 0.08262903110685661,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9845418844893569,
+        "nonoverlap": 1.0,
+        "separation": 0.16785274940276013,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    }
+  }
+]

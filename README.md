@@ -77,20 +77,36 @@ with np.load("output_001/result.npz", allow_pickle=False) as data:
 
 未受影响的组织保留原灰度；骨块携带原 CT 样本；局部组织形变和修复是估计灰度，分别用 mask 标记。整体几何分和逐体素 `image_confidence` 都不是校准概率，算法不根据分数拒绝候选，由调用方决定如何使用。
 
-## 结果对照
+## 参数效果示例
 
-每排从左到右为原 CT、旧版过度移位、新版和新版标签叠加。上下为两个正交切面。
+固定同一输入、seed=20261029、recipe=6 和 opening_ratio=0.35，对比四种设置。第一列是输入 CT，其余列使用相同切面、显示窗口和放大区域。
 
-![Femur CT comparison](docs/images/F_110_1_anatomical_ct.png)
+| 设置 | motion_scale | max_translation_voxels | 手动位移 |
+|---|---:|---:|---|
+| 骨块保持原位，保留裂缝 | 0 | 6 | 无 |
+| 小幅自动错位 | 0.5 | 2 | 无 |
+| 自动错位 | 1 | 6 | 无 |
+| 仅移动第4块 | 0 | 3 | `{4: [1, 0, 0]}` |
 
-![Tibia CT comparison](docs/images/F_T_138_1_anatomical_ct.png)
+![Femur parameter settings](docs/images/femur_parameters.png)
 
-示例测量见 [anatomical_ct_metrics.json](demo_results/anatomical_ct_metrics.json)。两例骨块越出**推定**身体包络的体素数为0，保持原 CT 网格。该包络不是人工确认的皮肤分割。
+![Tibia parameter settings](docs/images/tibia_parameters.png)
+
+每张图显示冠状 CT、矢状 CT 和断口局部放大。图头同时列出参数和实际位移，最大位移上限不代表一定达到该幅度。[详细参数与测量](docs/PARAMETERS.md)。
+
+## 单独移动哪一块
+
+看 `fragment` 标签图中的整数编号。下图明确标出1–6号，第4块就是 `fragment_shifts_xyz={4: [1, 0, 0]}` 中的4。设置 `motion_scale=0` 可让未手动指定的骨块不动。
+
+![Femur fragment numbers](docs/images/femur_fragment_ids.png)
+
+同一病例、seed 和配方下编号可复现；换病例或 seed 后重新查看编号。[胫骨编号图](docs/images/tibia_fragment_ids.png)。
 
 ## 文档与示例
 
 - [完整使用文档](docs/USAGE.md)：输入、安装、参数、手动编号、输出、评分、NIfTI 导出及常见问题。
 - [算法说明](docs/ALGORITHM.md)：分块、位移、周围组织处理和评分定义。
+- [参数效果与编号说明](docs/PARAMETERS.md)：参数表、实际位移和同一病例的可复现设置。
 - [命令行示例](examples/local_few.py)：支持开口、位移倍率、上限及手动位移 JSON 文件。
 - [人工 phantom 示例](examples/synthetic_demo.py)：无需外部 CT，演示基线配方，不作为局部碎块效果展示。
 - [静态结果页](docs/index.html)：下载后用浏览器打开；GitHub 网页内直接查看 README 图片。
