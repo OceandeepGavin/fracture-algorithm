@@ -1,0 +1,93 @@
+{
+  "kind": "synthetic bone tube with coupled tissue, force-driven impact",
+  "parameters": {
+    "mass_kg": 0.1,
+    "radius_m": 0.006,
+    "contact_stiffness_n_m": 200000000.0,
+    "duration_s": 0.0016,
+    "dt_scale": 0.6,
+    "spacing_m": 0.0025,
+    "horizon_ratio": 2.01
+  },
+  "results": [
+    {
+      "speed_m_s": 2.0,
+      "elapsed_s": 29.095144510269165,
+      "timestep_s": 6.043437204910293e-08,
+      "timestep_bound_s": 6.043514314581259e-08,
+      "steps": 26475,
+      "relative_energy_residual": 0.0003560764197065025,
+      "relative_momentum_residual": 4.110159957691934e-15,
+      "angular_momentum_residual_kg_m2_s": 7.366596406988711e-18,
+      "max_penetration_m": 4.976546751986745e-05,
+      "max_penetration_over_spacing": 0.01990618700794698,
+      "support_impulse_n_s": [
+        -0.068111737034399,
+        0.004155209994331464,
+        -0.010967171089088536
+      ],
+      "initial_energy_j": 0.2,
+      "fracture_dissipation_j": 0.003633289819234717,
+      "viscous_dissipation_j": 0.0,
+      "point_count": 1863,
+      "bond_count": 24513,
+      "broken_bonds": 8,
+      "broken_bone_bonds": 0,
+      "broken_interface_bonds": 0,
+      "backend": "numba"
+    },
+    {
+      "speed_m_s": 5.0,
+      "elapsed_s": 30.602125644683838,
+      "timestep_s": 6.043437204910293e-08,
+      "timestep_bound_s": 6.043514314581259e-08,
+      "steps": 26475,
+      "relative_energy_residual": 0.00030887000945440947,
+      "relative_momentum_residual": 1.888170826067472e-14,
+      "angular_momentum_residual_kg_m2_s": 2.261589212155137e-17,
+      "max_penetration_m": 9.007981864451314e-05,
+      "max_penetration_over_spacing": 0.03603192745780526,
+      "support_impulse_n_s": [
+        -0.8993484778577224,
+        0.0301965535119688,
+        -0.052492815380098166
+      ],
+      "initial_energy_j": 1.25,
+      "fracture_dissipation_j": 0.029077967753150462,
+      "viscous_dissipation_j": 0.0,
+      "point_count": 1863,
+      "bond_count": 24513,
+      "broken_bonds": 49,
+      "broken_bone_bonds": 12,
+      "broken_interface_bonds": 0,
+      "backend": "numba"
+    },
+    {
+      "speed_m_s": 8.0,
+      "elapsed_s": 34.19044613838196,
+      "timestep_s": 6.043437204910293e-08,
+      "timestep_bound_s": 6.043514314581259e-08,
+      "steps": 26475,
+      "relative_energy_residual": 0.00016854552264827793,
+      "relative_momentum_residual": 1.2225075239482302e-14,
+      "angular_momentum_residual_kg_m2_s": 1.800216994137573e-16,
+      "max_penetration_m": 0.00011248650558213537,
+      "max_penetration_over_spacing": 0.04499460223285415,
+      "support_impulse_n_s": [
+        -1.4448903786174478,
+        -0.05281932656697052,
+        -0.045586799414850276
+      ],
+      "initial_energy_j": 3.2,
+      "fracture_dissipation_j": 0.11174554958474318,
+      "viscous_dissipation_j": 0.0,
+      "point_count": 1863,
+      "bond_count": 24513,
+      "broken_bonds": 140,
+      "broken_bone_bonds": 46,
+      "broken_interface_bonds": 0,
+      "backend": "numba"
+    }
+  ],
+  "note": "These three runs show intact or local bone damage; no macroscopic detached bone segment. All components are retained. Material parameters are illustrative, not patient-calibrated."
+}

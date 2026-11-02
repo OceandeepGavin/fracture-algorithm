@@ -1,0 +1,35 @@
+{
+  "header_unit_to_m": 0.001,
+  "stride": 2,
+  "horizon_ratio": 3.01,
+  "air_gray": -1000,
+  "bone_material": {
+    "hu_to_density_slope": 0.001,
+    "hu_to_density_intercept": 0.0,
+    "gray_to_hu_scale": 1.0,
+    "gray_to_hu_offset": 0.0,
+    "modulus_coefficient_pa": 6000000000,
+    "modulus_exponent": 2.0,
+    "mass_density_kg_m3": 1800,
+    "critical_stretch": 0.012,
+    "poisson": 0.3
+  },
+  "tissue_material": {
+    "young_pa": 200000,
+    "poisson": 0.45,
+    "mass_density_kg_m3": 1000,
+    "critical_stretch": 0.6
+  },
+  "impactors": [{
+    "mass_kg": 0.1,
+    "radius_m": 0.006,
+    "center_m": [-0.02, 0, 0],
+    "velocity_m_s": [5, 0, 0],
+    "contact_stiffness_n_m": 200000000
+  }],
+  "integration": {
+    "duration_s": 0.0016,
+    "record_every": 100,
+    "interface_critical_stretch": 0.25
+  }
+}

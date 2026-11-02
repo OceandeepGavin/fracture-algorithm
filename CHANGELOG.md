@@ -1,3 +1,9 @@
+# 0.7.0
+
+- Added independent force-driven 3D peridynamic impact API and NIfTI/JSON CLI: finite-mass spherical impactors, LPS elastic materials, CT density-to-modulus calibration, coupled tissue motion, irreversible fracture and post-fracture contact.
+- Added force/energy/impulse histories, bone fragment components and measured rigid/velocity/rotation summaries, transported CT with coverage and overlap diagnostics, and numerical consistency confidence without quality rejection.
+- Added 17 physical/API tests (36 package tests total), runnable parameterized synthetic impact examples and explicit material/model documentation.
+
 # 0.6.0
 
 - Per-fragment XYZ rotations in degrees, physical centroid pivots and optional source-grid rotation centers.

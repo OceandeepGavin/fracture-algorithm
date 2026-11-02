@@ -8,3 +8,10 @@ demo_output/
 # Local intermediate image diagnostics
 docs/images/*_ct_repair_comparison.png
 demo_results/ct_repair_metrics.json
+demo_results/impact_run*/
+demo_results/impact_final/
+demo_results/impact_contact/
+demo_results/impact_verified/
+demo_results/impact_mass/
+demo_results/impact_v070/
+docs/superpowers/plans/2026-11-02-impact-dynamics.md

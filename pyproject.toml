@@ -4,10 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fracture-algorithm"
-version = "0.6.0"
-description = "Native CT fracture simulation with adjustable rigid fragment motion"
+version = "0.7.0"
+description = "Native CT fracture simulation and force-driven peridynamic impact dynamics"
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "SimpleITK", "nibabel"]
+
+[project.optional-dependencies]
+impact-fast = ["numba"]
+figures = ["Pillow"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

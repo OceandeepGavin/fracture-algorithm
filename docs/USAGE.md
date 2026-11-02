@@ -1,16 +1,18 @@
-# 完整使用文档 · v0.6.0
+# 完整使用文档 · v0.7.0
+
+外力冲击模拟请看 [冲击动力学接口](IMPACT.md)；下文为灰度分区与手动骨块运动接口。
 
 ## 1. 安装和输入
 
-在 [发布页](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.6.0) 下载 wheel 或源码 ZIP。仓库保持 Private，请登录有访问权限的 GitHub 账号。
+在 [发布页](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.7.0) 下载 wheel 或源码 ZIP。仓库保持 Private，请登录有访问权限的 GitHub 账号。
 
 安装版：进入下载文件所在目录，运行：
 
 ```bash
-python -m pip install ./fracture_algorithm-0.6.0-py3-none-any.whl
+python -m pip install ./fracture_algorithm-0.7.0-py3-none-any.whl
 ```
 
-代码版：解压 `fracture-algorithm-0.6.0-source.zip`，进入含 `pyproject.toml` 的目录，运行：
+代码版：解压 `fracture-algorithm-0.7.0-source.zip`，进入含 `pyproject.toml` 的目录，运行：
 
 ```bash
 python -m pip install -e .
