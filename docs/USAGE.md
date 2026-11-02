@@ -1,16 +1,16 @@
-# 完整使用文档 · v0.5.0
+# 完整使用文档 · v0.6.0
 
 ## 1. 安装和输入
 
-在 [发布页](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.5.0) 下载 wheel 或源码 ZIP。仓库保持 Private，请登录有访问权限的 GitHub 账号。
+在 [发布页](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.6.0) 下载 wheel 或源码 ZIP。仓库保持 Private，请登录有访问权限的 GitHub 账号。
 
 安装版：进入下载文件所在目录，运行：
 
 ```bash
-python -m pip install ./fracture_algorithm-0.5.0-py3-none-any.whl
+python -m pip install ./fracture_algorithm-0.6.0-py3-none-any.whl
 ```
 
-代码版：解压 `fracture-algorithm-0.5.0-source.zip`，进入含 `pyproject.toml` 的目录，运行：
+代码版：解压 `fracture-algorithm-0.6.0-source.zip`，进入含 `pyproject.toml` 的目录，运行：
 
 ```bash
 python -m pip install -e .
@@ -66,9 +66,12 @@ r = simulate(ct.get_fdata(dtype="float32"),
 | `opening_ratio` | 非负有限数 | `0.35` | 自动目标开口相对骨径的比例 |
 | `motion_scale` | 非负有限数 | `1.0` | 自动位移目标倍率 |
 | `max_translation_voxels` | 非负有限数 | `6.0` | 每块 XYZ 平移矢量的欧氏长度上限，单位为原 CT 体素 |
+| `fragment_rotations_deg` | `{编号: [rx,ry,rz]}` | `None` | 绕各源骨块中心的 XYZ 角度，单位度，可小数、正负 |
+| `rotation_centers_xyz` | `{编号: [x,y,z]}` | `None` | 自定义旋转中心，源 CT 体素坐标 |
+| `max_rotation_deg` | 非负有限数 | `15.0` | 单轴角度上限，越界时同比缩小 |
 | `fragment_shifts_xyz` | `{编号: [dx,dy,dz]}` | `None` | 手动指定整数 XYZ 体素位移目标 |
 
-后三个位移控制参数用于配方6。X/Y/Z 是数组轴，不直接等于患者左右、前后和上下，物理方向由 affine 的对应列决定。当前支持平移和开口，不支持小数平移及旋转角度。
+自定义位移和旋转控制参数用于配方6。X/Y/Z 是数组轴，不直接等于患者左右、前后和上下，物理方向由 affine 的对应列决定。当前支持整数平移及以度为单位的 XYZ 旋转；平移不支持小数体素。
 
 先看编号，再调整：
 
@@ -95,6 +98,19 @@ print("实际：", motion["actual_shifts_xyz"])
 手动骨块在身体包络和幅度限制内时按目标执行；越界目标缩小到可行范围，请以实际位移为准。不存在的骨块编号会报参数错误。未指定的骨块继续自动优化，因此增大开口或倍率不保证最后等比例增大。
 
 `motion_scale=0` 且不传手动向量时，全部骨块不动，保留分区和窄裂缝。传手动向量时，仅手动指定的块按目标移动。`max_translation_voxels=0` 则全部平移为0。
+
+### 旋转与平移组合
+
+```python
+r = simulate_files(
+    "ct.nii.gz", "mask.nii.gz", seed=20261029, motion_scale=0,
+    fragment_shifts_xyz={4: [1, 0, 0]},
+    fragment_rotations_deg={4: [0, 10, 0]},
+)
+print(r["trace"]["fragment_rotation"]["actual_deg"])
+```
+
+先绕源骨块中心旋转，再平移。详见 [旋转设置](ROTATION.md)。不设置旋转或角度为0时，保留原整数平移路径；旋转角度不为0时，CT 为三线性采样，标签为最近邻采样，共用同一逆坐标映射，离散化可能改变体素数。
 
 ## 4. 输出和评分
 
@@ -166,6 +182,18 @@ python examples/local_few.py --ct ct.nii.gz --mask mask.nii.gz --output run_002 
 ```
 
 命令行示例会创建与 Python 接口相同的 NPZ 和 JSON。已确认零原点标签配对时可加 `--bind-zero-origin-mask`。
+
+旋转可另存为 `rotations.json`：
+
+```json
+{"4": [0, 15, 0]}
+```
+
+```bash
+python examples/local_few.py --ct ct.nii.gz --mask mask.nii.gz --output run_rotated --motion-scale 0 --fragment-rotations-file rotations.json --max-rotation-deg 15
+```
+
+自定义中心 JSON 使用 `--rotation-centers-file centers.json`，格式为 `{编号:[x,y,z]}`。
 
 ## 6. 查看结果和排错
 

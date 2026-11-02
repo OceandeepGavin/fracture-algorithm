@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fracture-algorithm"
-version = "0.5.0"
-description = "Seeded native CT fracture simulation with geometry QC"
+version = "0.6.0"
+description = "Native CT fracture simulation with adjustable rigid fragment motion"
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "SimpleITK", "nibabel"]
 

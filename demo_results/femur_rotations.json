@@ -1,0 +1,198 @@
+[
+  {
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          0.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 6,
+    "confidence": {
+      "score": 0.0837186647892836,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9845418844893569,
+        "nonoverlap": 1.0,
+        "separation": 0.17006623305356922,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 1.0
+  },
+  {
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          8.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      8.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 6,
+    "confidence": {
+      "score": 0.08433920789788285,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9846669501488281,
+        "nonoverlap": 1.0,
+        "separation": 0.1713050445841314,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 0.8434612154960632
+  },
+  {
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          15.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      15.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 6,
+    "confidence": {
+      "score": 0.0851874149226921,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9843542860001501,
+        "nonoverlap": 0.9999874934340529,
+        "separation": 0.17308499906917946,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 0.6731741428375244
+  },
+  {
+    "case": "Femur",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          -15.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      -15.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 6,
+    "confidence": {
+      "score": 0.08041178745756156,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9842417269066259,
+        "nonoverlap": 0.9998249080767403,
+        "separation": 0.16342706710978666,
+        "connectivity": 0.5,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 0.8143686056137085
+  }
+]

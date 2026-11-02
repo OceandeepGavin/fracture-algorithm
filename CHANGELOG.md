@@ -1,3 +1,11 @@
+# 0.6.0
+
+- Per-fragment XYZ rotations in degrees, physical centroid pivots and optional source-grid rotation centers.
+- Shared inverse rigid map for trilinear CT and nearest-neighbor labels.
+- Native FOV/body angle projection, rigid cut-gap transport and rotation-driven tissue motion.
+- Requested/actual transform metadata, rotation CLI files and fixed-seed angle galleries.
+- Zero rotation retains the integer-translation path.
+
 # 0.5.0
 
 - Expose motion scale, maximum translation in native voxels and per-fragment XYZ translation targets.

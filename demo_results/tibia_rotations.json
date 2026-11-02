@@ -1,0 +1,198 @@
+[
+  {
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          0.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 7,
+    "confidence": {
+      "score": 0.14084136041746384,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814700313019283,
+        "nonoverlap": 1.0,
+        "separation": 0.14350041868383548,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 1.0
+  },
+  {
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          8.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      8.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 7,
+    "confidence": {
+      "score": 0.14058798131213604,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814700313019283,
+        "nonoverlap": 1.0,
+        "separation": 0.14324225582888647,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 0.9483675360679626
+  },
+  {
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          15.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      15.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 7,
+    "confidence": {
+      "score": 0.13959720107515652,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9814313869459366,
+        "nonoverlap": 1.0,
+        "separation": 0.1422383703353543,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 0.8864710330963135
+  },
+  {
+    "case": "Tibia",
+    "parameters": {
+      "seed": 20261029,
+      "recipe": 6,
+      "motion_scale": 0,
+      "fragment_rotations_deg": {
+        "4": [
+          0,
+          -15.0,
+          0
+        ]
+      },
+      "max_rotation_deg": 15.0
+    },
+    "actual_rotation_deg": [
+      0.0,
+      -15.0,
+      0.0
+    ],
+    "actual_translation_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fragments": 7,
+    "confidence": {
+      "score": 0.140263534297564,
+      "components": {
+        "generation": 1.0,
+        "coverage": 0.9815086756579201,
+        "nonoverlap": 1.0,
+        "separation": 0.14290605653948318,
+        "connectivity": 1.0,
+        "opened_interface": 1.0
+      },
+      "method": "geometric_quality_product_v1",
+      "range": [
+        0,
+        1
+      ],
+      "calibrated_probability": false,
+      "interpretation": "heuristic geometry quality, not clinical realism probability",
+      "messages": []
+    },
+    "bone_outside_body_voxels": 0,
+    "gray_label_shared_inverse_transform": true,
+    "minimum_tissue_jacobian": 0.8956308960914612
+  }
+]

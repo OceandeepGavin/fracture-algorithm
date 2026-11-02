@@ -4,7 +4,8 @@ from ._engine import original_cells, displace_native, SimulationRejected
 from ._local_merge import merge_fragments
 
 
-def generate_local_few(gray,bone,affine,original,*,seed,opening_ratio,motion_scale=1.,max_translation_voxels=6.,fragment_shifts_xyz=None):
+def generate_local_few(gray,bone,affine,original,*,seed,opening_ratio,motion_scale=1.,max_translation_voxels=6.,fragment_shifts_xyz=None,
+                       fragment_rotations_deg=None,rotation_centers_xyz=None,max_rotation_deg=15.):
     fine,legacy=original_cells(gray,bone,affine,original,seed,.1)
     spacing=np.linalg.norm(affine[:3,:3],axis=0)
     try:
@@ -50,6 +51,19 @@ def generate_local_few(gray,bone,affine,original,*,seed,opening_ratio,motion_sca
     for key,value in list(result.items()):
         if isinstance(value,np.ndarray) and value.shape==shape:result[key]=value[box].copy()
     result['affine']=np.asarray(affine).copy()
+    rotations={} if fragment_rotations_deg is None else {int(k):np.asarray(v,float) for k,v in fragment_rotations_deg.items()}
+    pivots={} if rotation_centers_xyz is None else {int(k):np.asarray(v,float) for k,v in rotation_centers_xyz.items()}
+    if (set(rotations)|set(pivots))-set(shifts):raise ValueError('rotation refers to an absent fragment ID')
+    if any(np.any(v) for v in rotations.values()) and max_rotation_deg>0:
+        from ._rigid_motion import rotate_fragments
+        result=rotate_fragments(gray,labels,affine,shifts,body,rotations,
+            centers_xyz=pivots,max_rotation_deg=max_rotation_deg)
+        motion_audit['actual_shifts_xyz']=result['trace']['integer_shifts_xyz']
+    elif fragment_rotations_deg is not None:
+        result['trace']['fragment_rotation']=dict(requested_deg={str(k):v.tolist() for k,v in rotations.items()},
+            actual_deg={str(k):[0.,0.,0.] for k in shifts},max_rotation_deg=float(max_rotation_deg),
+            center_rule='fragment centroid unless explicit rotation_centers_xyz provided',
+            explicit_centers_xyz={str(k):v.tolist() for k,v in pivots.items()})
     result['body_mask']=body
     result['source_fragment_id_before_crack']=before_crack
     result['source_crack_mask']=crack

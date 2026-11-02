@@ -61,11 +61,17 @@ def constrain_shifts(labels,desired,body,spacing,*,max_translation_voxels=6.,loc
         actual_shifts_xyz={str(k):current[k].tolist() for k in labs},bone_outside_body_voxels=0)
 
 
-def warp_tissue(tissue,ids,shifts,body,spacing):
+def warp_tissue(tissue,ids,shifts,body,spacing,*,rigid_transforms=None):
     numerator=np.zeros(tissue.shape+(3,),np.float32);weight=np.zeros(tissue.shape,np.float32)
+    grid=np.moveaxis(np.indices(tissue.shape,dtype=np.float32),0,-1) if rigid_transforms else None
     for label,shift in shifts.items():
         w=ndi.gaussian_filter((ids==int(label)).astype(np.float32),sigma=2.5)
-        weight+=w;numerator+=w[...,None]*np.asarray(shift,np.float32)
+        weight+=w
+        if rigid_transforms:
+            inverse=np.asarray(rigid_transforms[str(label)]['target_to_source_voxel'],np.float32)
+            displacement=grid-(np.einsum('...j,ij->...i',grid,inverse[:3,:3])+inverse[:3,3])
+        else:displacement=np.asarray(shift,np.float32)
+        numerator+=w[...,None]*displacement
     field=numerator/np.maximum(weight[...,None],1e-8)
     skin=np.maximum(0.,ndi.distance_transform_edt(body,sampling=spacing)-float(np.min(spacing)))
     taper=np.clip(skin/(3*float(np.mean(spacing))),0,1)

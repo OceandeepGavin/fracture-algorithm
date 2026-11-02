@@ -48,7 +48,8 @@ def reconstruct_ct(source_gray,source_bone,result,affine):
     warp_mask=np.zeros(ct.shape,bool);field=None;warp_audit=None
     if 'body_mask' in result and tuple(result['gray'].shape)==tuple(ct.shape):
         from ._anatomical_motion import warp_tissue
-        tissue,field,warp_audit=warp_tissue(tissue,result['fragment'],result['trace']['integer_shifts_xyz'],result['body_mask'],spacing)
+        tissue,field,warp_audit=warp_tissue(tissue,result['fragment'],result['trace']['integer_shifts_xyz'],result['body_mask'],spacing,
+            rigid_transforms=result['trace'].get('rigid_fragment_transforms'))
         warp_mask=np.linalg.norm(field,axis=-1)>1e-3
     pad=np.asarray(result['trace'].get('padding_xyz',[0,0,0]),int)
     shape=result['gray'].shape
