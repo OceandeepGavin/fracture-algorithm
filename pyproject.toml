@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fracture-algorithm"
-version = "0.7.0"
+version = "0.8.0"
 description = "Native CT fracture simulation and force-driven peridynamic impact dynamics"
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "SimpleITK", "nibabel"]

@@ -134,7 +134,8 @@ class ParticleModel:
     Material 1 identifies bone, other positive IDs identify tissue.
     """
     def __init__(self,reference_m,volume_m3,material_ids,materials,*,horizon_m,
-                 point_spacing_m,fixed=None,young_pa=None):
+                 point_spacing_m,fixed=None,young_pa=None,critical_stretch=None,
+                 compressive_critical_stretch=None):
         x=np.asarray(reference_m,float)
         if x.ndim!=2 or x.shape[1]!=3 or len(x)<2 or not np.isfinite(x).all():
             raise ValueError('at least two finite XYZ material points required')
@@ -154,7 +155,11 @@ class ParticleModel:
             raise ValueError('positive finite per-point moduli required')
         nu=field('poisson'); self.bulk=self.young/(3*(1-2*nu)); self.shear=self.young/(2*(1+nu))
         self.mass=field('mass_density_kg_m3')*self.volume
-        self.critical=field('critical_stretch'); self.compressive=field('compressive_critical_stretch')
+        self.critical=field('critical_stretch') if critical_stretch is None else np.asarray(critical_stretch,float).copy()
+        self.compressive=field('compressive_critical_stretch') if compressive_critical_stretch is None else np.asarray(compressive_critical_stretch,float).copy()
+        for name,value in [('critical_stretch',self.critical),('compressive_critical_stretch',self.compressive)]:
+            if value.shape!=(n,) or not np.isfinite(value).all() or (value<=0).any():
+                raise ValueError(name+' requires positive finite per-point values')
         self.viscosity=field('bond_viscosity_pa_s')
         _positive('horizon_m',horizon_m); _positive('point_spacing_m',point_spacing_m)
         if horizon_m<point_spacing_m: raise ValueError('horizon must include nearest neighbors')
@@ -560,6 +565,16 @@ def render_impact_ct(model,result,*,frame=-1,air_gray=0.):
         displacement[select]=motion[point]
         frag[select]=result['fragment_ids'][point]
         damage[select]=result['damage_frames'][frame,point]
+    return _transport_ct_fields(info,displacement.reshape(shape+(3,)),frag.reshape(shape),damage.reshape(shape),air_gray)
+
+
+def _transport_ct_fields(info,displacement_m_xyz,fragment_ids,source_damage,air_gray):
+    """Shared conservative source-voxel transport for nearest/image-guided fields."""
+    shape=tuple(info['shape']);source_gray=info['gray'];a=info['affine']
+    axes=a[:3,:3]*info['header_unit_to_m']
+    native=np.indices(shape).reshape(3,-1).T;source_kind=info['source_kind'].ravel()
+    displacement=np.asarray(displacement_m_xyz).reshape(-1,3)
+    frag=np.asarray(fragment_ids).ravel();damage=np.asarray(source_damage).ravel()
     selected=source_kind>0; native=native[selected]; displacement=displacement[selected]
     frag=frag[selected]; damage=damage[selected]; values=source_gray.ravel()[selected]
     target=native+displacement@np.linalg.inv(axes).T
@@ -620,7 +635,12 @@ def save_impact_result(model,result,output_dir,*,render_ct=True,air_gray=0.):
     arrays={k:v for k,v in result.items() if isinstance(v,np.ndarray)}
     arrays.update(reference_m=model.reference,point_volume_m3=model.volume,mass_kg=model.mass,
         material_ids=model.material_ids,young_pa=model.young,fixed=model.fixed,
+        critical_stretch=model.critical,compressive_critical_stretch=model.compressive,
         bond_i=model.i,bond_j=model.j,bond_rest_m=model.rest)
+    if model.source_indices is not None:arrays['source_indices']=model.source_indices
+    if hasattr(model,'source_relative_density'):arrays['source_relative_density']=model.source_relative_density
+    if model.ct_info is not None and 'relative_density_field' in model.ct_info:
+        arrays['source_relative_density_field']=model.ct_info['relative_density_field']
     arrays.update({'history_'+k:v for k,v in result['history'].items()})
     np.savez_compressed(root/'dynamics.npz',**arrays)
     metadata={k:v for k,v in result.items() if not isinstance(v,np.ndarray) and k!='history'}
@@ -630,9 +650,12 @@ def save_impact_result(model,result,output_dir,*,render_ct=True,air_gray=0.):
     if model.ct_info is not None:
         info=model.ct_info
         metadata['ct']={k:(v.tolist() if isinstance(v,np.ndarray) else v) for k,v in info.items()
-            if k not in ('gray','source_gray','source_kind','bone_density_g_cm3')}
+            if k not in ('gray','source_gray','source_kind','bone_density_g_cm3','relative_density_field')}
         if render_ct:
-            rendered=render_impact_ct(model,result,air_gray=air_gray)
+            if 'relative_density_field' in info:
+                from .image_impact import render_image_guided_ct
+                rendered=render_image_guided_ct(model,result,air_gray=air_gray)
+            else:rendered=render_impact_ct(model,result,air_gray=air_gray)
             np.savez_compressed(root/'ct.npz',**{k:v for k,v in rendered.items() if isinstance(v,np.ndarray)})
             metadata['ct_transport']=rendered['transport_diagnostics']
     (root/'metadata.json').write_text(json.dumps(metadata,indent=2,ensure_ascii=False),encoding='utf-8')

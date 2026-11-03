@@ -1,0 +1,41 @@
+{
+  "case": "F_110_1",
+  "source": "real native CT anatomy; trial relative material mapping",
+  "load": {
+    "mass_kg": 0.2,
+    "speed_m_s": 8,
+    "radius_m": 0.003,
+    "duration_s": 0.0014,
+    "supports": "two ends fixed"
+  },
+  "grid_artifact": {
+    "old": {
+      "native_interface_faces": 14581,
+      "old_four_voxel_plane_faces": 14019,
+      "old_four_voxel_plane_fraction": 0.9614566902132913
+    },
+    "new": {
+      "native_interface_faces": 18825,
+      "old_four_voxel_plane_faces": 10628,
+      "old_four_voxel_plane_fraction": 0.5645683930942895
+    },
+    "meaning": "fraction of native inter-component faces coinciding with the original 4-voxel sampling-cell planes; not fracture accuracy"
+  },
+  "old": {
+    "components": 263,
+    "single_point_components": 250,
+    "energy_residual": 0.0017429851897954318
+  },
+  "new": {
+    "components": 291,
+    "single_point_components": 283,
+    "energy_residual": 0.0010675658827315193
+  },
+  "reconstruction": {
+    "all_components_retained": true,
+    "source_bone_voxels": 79958,
+    "seeded_components": 291,
+    "unreachable_bone_voxels": 0
+  },
+  "limitation": "coarse-grid alignment improved; fine fragmentation not reduced; not calibrated trauma validation"
+}

@@ -1,3 +1,9 @@
+# 0.8.0
+
+- Add within-scan relative CT-density material fields for stiffness and tensile/compressive failure, reproducible stratified non-Cartesian material points, and per-point material field serialization.
+- Add native image-density geodesic component reconstruction and shared component-preserving CT motion transport; keep all calculated fragments, source gray and overlap/coverage diagnostics.
+- Real F_110_1 same-load rerun: old 4-voxel-plane boundary fraction 96.1% to 56.5%; fine fragmentation remains (263 to 291 components). 45 tests pass.
+
 # 0.7.0
 
 - Added independent force-driven 3D peridynamic impact API and NIfTI/JSON CLI: finite-mass spherical impactors, LPS elastic materials, CT density-to-modulus calibration, coupled tissue motion, irreversible fracture and post-fracture contact.

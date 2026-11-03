@@ -1,25 +1,33 @@
-# Fracture Algorithm · v0.7.0
+# Fracture Algorithm · v0.8.0
+
+## 灰度相对密度模式
+
+`model_from_relative_ct` 使用原始骨内灰度生成逐点刚度与断裂阈值，采用非规则采样，并在原CT上按灰度细化计算骨块的边界。完整调用、材料参数及真实CT结果见 [相对灰度模式](docs/RELATIVE_GRAY.md)。
+
+![真实CT灰度驱动冲击结果](docs/images/femur_relative_gray.png)
+
 
 ## 冲击动力学接口
+
 输入冲击体质量、速度、半径、位置，计算骨骼与周围组织的接触、损伤、断裂及碎块运动。提供原生 CT 数组接口、力/能量曲线、碎块平移与旋转、CT 运输输出。用法和当前材料模型见 [冲击动力学说明](docs/IMPACT.md)。
 
 输入 **CT 和对应的二值骨 mask**，输出带周围组织灰度的模拟 CT、局部不规则碎块、断口间隙和评分。CPU 运行，不需要训练模型。默认两端主骨段＋局部碎块，位移约束在原视野与推定身体包络内，邻近软组织随动。
 
 ## 下载安装版或代码版
 
-打开 [v0.7.0 发布页](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.7.0)。仓库为 **Private**，请登录有访问权限的 GitHub 账号。
+打开 [v0.8.0 发布页](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.8.0)。仓库为 **Private**，请登录有访问权限的 GitHub 账号。
 
 | 版本 | 下载文件 | 用途 |
 |---|---|---|
-| 安装版 | `fracture_algorithm-0.7.0-py3-none-any.whl` | 安装后直接调用 |
-| 代码版 | `fracture-algorithm-0.7.0-source.zip` | 查看、修改算法和运行示例 |
+| 安装版 | `fracture_algorithm-0.8.0-py3-none-any.whl` | 安装后直接调用 |
+| 代码版 | `fracture-algorithm-0.8.0-source.zip` | 查看、修改算法和运行示例 |
 
 Python 3.9+，依赖 NumPy、SciPy、SimpleITK、nibabel，安装时自动安装。
 
 **安装版**：下载 wheel，在该文件所在目录运行：
 
 ```bash
-python -m pip install ./fracture_algorithm-0.7.0-py3-none-any.whl
+python -m pip install ./fracture_algorithm-0.8.0-py3-none-any.whl
 ```
 
 **代码版**：解压 ZIP，进入含 `pyproject.toml` 的目录运行：
@@ -133,4 +141,4 @@ with np.load("output_001/result.npz", allow_pickle=False) as data:
 - [人工 phantom 示例](examples/synthetic_demo.py)：无需外部 CT，演示基线配方，不作为局部碎块效果展示。
 - [静态结果页](docs/index.html)：下载后用浏览器打开；GitHub 网页内直接查看 README 图片。
 
-真实 CT 体数据未随仓库上传。默认模拟方法、安装包及可调参数接口均为 v0.7.0。
+真实 CT 体数据未随仓库上传。默认模拟方法、安装包及可调参数接口均为 v0.8.0。

@@ -5,7 +5,7 @@
 ## 安装与运行
 
 ```bash
-pip install fracture_algorithm-0.7.0-py3-none-any.whl
+pip install fracture_algorithm-0.8.0-py3-none-any.whl
 # 可选加速，使用相同力学方程
 pip install numba
 # 示例图片额外需要 Pillow
@@ -100,4 +100,4 @@ CT 采用材料运输与三线性前向投影，不补画骨裂。低采样分�
 
 ![实际接触力和能量收支](images/impact_force_energy.png)
 
-17 项新增测试、36 项整包测试通过；包含冲击直接产生分离碎块的动态算例和安装包 NIfTI CLI 实测。黏性用精确轴向连接耗散步与弹性 Verlet 对称组合，耗散直接计入能量收支。
+原冲击模式的17项测试与新增灰度模式测试均通过，整包共45项测试；包含冲击直接产生分离碎块的动态算例和安装包 NIfTI CLI 实测。黏性用精确轴向连接耗散步与弹性 Verlet 对称组合，耗散直接计入能量收支。
