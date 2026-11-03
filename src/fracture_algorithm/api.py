@@ -80,11 +80,17 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35, mo
         result=dict(gray=gray.copy(),bone=mask.copy(),fragment=labels,vacancy=np.zeros_like(mask),affine=a.copy(),
             trace=dict(source_bone_voxels=int(mask.sum()),output_bone_voxels=int(mask.sum()),
                 collision_voxels=0,clipped_source_voxels=0,cross_fragment26contacts=0))
+    return _finalize_result(gray,mask,a,result,status=status,seed=seed,recipe=recipe,provenance=provenance,messages=messages)
+
+
+def _finalize_result(gray,mask,a,result,*,status,seed,recipe,provenance,messages=None,reconstruction_fn=None):
+    messages=[] if messages is None else messages
     if status=='candidate':
         from ._ct_reconstruction import reconstruct_ct
-        reconstruction=reconstruct_ct(gray,mask,result,a)
+        reconstruction=(reconstruction_fn or reconstruct_ct)(gray,mask,result,a)
         result['trace']['ct_reconstruction']=reconstruction.pop('reconstruction')
-        result['trace']['background_rule']='skin-anchored local tissue motion and harmonic vacancy reconstruction; no boundary-plane repetition'
+        result['trace']['background_rule']=('skin-anchored local tissue motion and observed donor-patch texture synthesis'
+            if reconstruction_fn is not None else 'skin-anchored local tissue motion and harmonic vacancy reconstruction; no boundary-plane repetition')
         result.update(reconstruction)
     try:
         result['gap'],result['fracture_surface'],cut_trace=cut_geometry(result)
@@ -107,7 +113,8 @@ def simulate(gray, bone_mask, affine, *, seed=0, recipe=6, opening_ratio=.35, mo
     result['confidence']=dict(score=float(np.prod(list(components.values()))),components=components,
         method='geometric_quality_product_v1',range=[0,1],calibrated_probability=False,
         interpretation='heuristic geometry quality, not clinical realism probability',messages=messages)
-    result['metadata']=dict(schema='fracture_algorithm.result.v2',version='0.6.0',status=status,
+    from . import __version__
+    result['metadata']=dict(schema='fracture_algorithm.result.v2',version=__version__,status=status,
         seed=int(seed),recipe=int(recipe),axis_order='XYZ',affine_convention='RAS',
         intensity_rule='native CT outside reconstruction retained; integer translation samples exact; rotations use trilinear CT and nearest labels on the same inverse map',
         coordinate_units='input header units, unverified',source_shape=list(gray.shape),

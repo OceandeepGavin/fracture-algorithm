@@ -4,14 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fracture-algorithm"
-version = "0.8.0"
-description = "Native CT fracture simulation and force-driven peridynamic impact dynamics"
+version = "0.9.0"
+description = "BDRD clinical morphology fracture synthesis with native CT images; separate impact dynamics API"
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "SimpleITK", "nibabel"]
 
 [project.optional-dependencies]
 impact-fast = ["numba"]
-figures = ["Pillow"]
+figures = ["Pillow", "scikit-image"]
+
+[project.scripts]
+fracture-morphology = "fracture_algorithm.morphology_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

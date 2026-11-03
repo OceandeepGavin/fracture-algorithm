@@ -1,3 +1,14 @@
+# 0.9.0
+
+- Increase default motion (opening 0.30, translation cap 8 voxels) and add automatic opposing fragment rotations (axis cap 12 degrees), with actual anatomy-bounded transforms.
+- Replace morphology-only smooth vacancy fill with cortical-halo exclusion and overlapping observed local soft-tissue residual patches; export the tissue synthesis mask.
+
+- Add independent non-force `simulate_morphology` and `simulate_morphology_files`: seven named femoral-shaft morphology targets guided by clinical geometry and original BDRD cell basins.
+- Preserve native CT with transported bone gray, local soft-tissue motion, per-fragment translations/rotations and confidence returned without quality gates.
+- Add `fracture-morphology` CLI and `save_morphology_result` with native aligned CT/label/crack/confidence NIfTI exports.
+- Use a stable physical frame for arbitrary bone directions; report volume-weighted component connectivity and actual geometry diagnostics.
+- Add explicit all-source transfer gallery runner with provenance and separate resampling/reorientation stress trials.
+
 # 0.8.0
 
 - Add within-scan relative CT-density material fields for stiffness and tensile/compressive failure, reproducible stratified non-Cartesian material points, and per-point material field serialization.
