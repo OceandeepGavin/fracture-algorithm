@@ -107,10 +107,6 @@ python -m unittest discover -s tests
 
 外力冲击接口**仍在优化**，包括材料参数、碎裂形态与 CT 图像重建，当前作为实验性接口保留：[冲击动力学](docs/IMPACT.md)、[相对灰度材料模式](docs/RELATIVE_GRAY.md)。
 
-## 引用本仓库
-
-通过仓库页面右侧的 **Cite this repository** 获取APA或BibTeX格式，引用元数据见 [CITATION.cff](CITATION.cff)。
-
 ## 参考文献
 
 1. Zeng B, Wang H, Tao X, Shi H, Joskowicz L, Chen X. A bidirectional framework for fracture simulation and deformation-based restoration prediction in pelvic fracture surgical planning. *Medical Image Analysis*. 2024;97:103267. [DOI:10.1016/j.media.2024.103267](https://doi.org/10.1016/j.media.2024.103267).
