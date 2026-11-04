@@ -85,3 +85,13 @@ references:
   end: S170
   doi: 10.1097/BOT.0000000000001063
   url: https://doi.org/10.1097/BOT.0000000000001063
+- type: article
+  title: The Watershed Transformation Applied to Image Segmentation
+  authors:
+  - family-names: Beucher
+    given-names: Serge
+  journal: Scanning Microscopy
+  year: 1992
+  volume: '1992'
+  issue: 6
+  url: https://digitalcommons.usu.edu/microscopy/vol1992/iss6/28/

@@ -4,6 +4,7 @@
 2. Zhao X, Xiao D, Zhang T, et al. Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference. *IEEE Transactions on Medical Imaging*. 2026;45(4):1352-1368. [DOI:10.1109/TMI.2025.3621670](https://doi.org/10.1109/TMI.2025.3621670).
 3. Meinberg EG, Agel J, Roberts CS, Karam MD, Kellam JF. Fracture and Dislocation Classification Compendium-2018. *Journal of Orthopaedic Trauma*. 2018;32(Suppl 1):S1-S170. [DOI:10.1097/BOT.0000000000001063](https://doi.org/10.1097/BOT.0000000000001063).
 4. Giannoudis PV, Pape HC, Schütz M. *AO Surgery Reference: Femoral shaft*. AO Foundation. [官方形态定义](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/femoral-shaft). 访问日期：2026-11-04.
+5. Beucher S. The Watershed Transformation Applied to Image Segmentation. *Scanning Microscopy*. 1992;1992(6):Article 28. [原文](https://digitalcommons.usu.edu/microscopy/vol1992/iss6/28/).
 
 ## 骨折形态定义
 
