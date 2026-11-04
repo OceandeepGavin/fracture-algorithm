@@ -107,14 +107,30 @@ python -m unittest discover -s tests
 
 外力冲击接口**仍在优化**，包括材料参数、碎裂形态与 CT 图像重建，当前作为实验性接口保留：[冲击动力学](docs/IMPACT.md)、[相对灰度材料模式](docs/RELATIVE_GRAY.md)。
 
-## 引用
+## Citation
 
-**BDRD原方法来自Zeng等（上海交通大学陈小军团队）的MIA 2024论文。** 使用时请首先引用该论文，同时引用相关TMI研究并注明软件版本：
+```bibtex
+@article{zeng2024bidirectional,
+  author  = {Zeng, Bolun and Wang, Huixiang and Tao, Xingguang and
+             Shi, Haochen and Joskowicz, Leo and Chen, Xiaojun},
+  title   = {A bidirectional framework for fracture simulation and deformation-based restoration prediction in pelvic fracture surgical planning},
+  journal = {Medical Image Analysis},
+  year    = {2024},
+  volume  = {97},
+  pages   = {103267},
+  doi     = {10.1016/j.media.2024.103267}
+}
 
-> Zeng B, Wang H, Tao X, Shi H, Joskowicz L, Chen X. A bidirectional framework for fracture simulation and deformation-based restoration prediction in pelvic fracture surgical planning. *Medical Image Analysis*. 2024;97:103267. [doi:10.1016/j.media.2024.103267](https://doi.org/10.1016/j.media.2024.103267).
-
-> Zhao X, Xiao D, Zhang T, et al. Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference. *IEEE Transactions on Medical Imaging*. 2026;45(4):1352-1368. [doi:10.1109/TMI.2025.3621670](https://doi.org/10.1109/TMI.2025.3621670).
-
-软件引用：OceandeepGavin. *Fracture Algorithm: BDRD Morphology and CT Synthesis*. Version 0.9.0. 2026. [GitHub](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.9.0).
-
-[完整引用、BibTeX 与形态参考来源](docs/CITATION.md)；[机器可读引用信息](CITATION.cff)。BDRD原方法归属上述MIA论文；本仓库在既有实现基础上增加长骨形态、图像填补及独立的实验性外力接口。
+@article{zhao2026pelvic,
+  author  = {Zhao, Xirui and Xiao, Deqiang and Zhang, Teng and Shao, Long and
+             Ai, Danni and Fan, Jingfan and Fu, Tianyu and Lin, Yucong and
+             Song, Hong and Wang, Junqiang and Yang, Jian},
+  title   = {Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference},
+  journal = {IEEE Transactions on Medical Imaging},
+  year    = {2026},
+  volume  = {45},
+  number  = {4},
+  pages   = {1352--1368},
+  doi     = {10.1109/TMI.2025.3621670}
+}
+```
