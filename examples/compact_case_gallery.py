@@ -25,7 +25,7 @@ def main():
     root=Path(a.results_root);out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
     card_w,card_h=608,424;header=76
     sheet=Image.new('RGB',(card_w*2,header+card_h*3),(248,248,245));d=ImageDraw.Draw(sheet)
-    d.text((20,8),'非力学骨折模拟 | 3例股骨 + 3例胫骨',font=font(31),fill='#173448')
+    d.text((20,8),'骨折模拟结果 | 股骨与胫骨',font=font(31),fill='#173448')
     d.text((20,48),'同一病例依次展示：原骨 / 模拟骨 / 原 CT / 模拟 CT',font=font(20),fill='#526978')
     provenance=[]
     for i,(case,pattern,label) in enumerate(CASES):
