@@ -26,7 +26,7 @@ def main():
     card_w,card_h=608,424;header=76
     sheet=Image.new('RGB',(card_w*2,header+card_h*3),(248,248,245));d=ImageDraw.Draw(sheet)
     d.text((20,8),'骨折模拟结果 | 股骨与胫骨',font=font(31),fill='#173448')
-    d.text((20,48),'原骨：绿色 / 模拟骨块：粉色 / 原 CT / 模拟 CT',font=font(20),fill='#526978')
+    d.text((20,48),'完整原骨：骨白色 / 大骨段：绿色 / 小碎块：粉色',font=font(20),fill='#526978')
     provenance=[]
     for i,(case,pattern,label) in enumerate(CASES):
         folder=root/case/pattern;info=json.loads((folder/'metadata.json').read_text(encoding='utf-8'))

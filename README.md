@@ -63,9 +63,11 @@ CT 与 mask 必须同尺寸、同空间坐标，mask 为单根骨的0/1标签；
 ```python
 result = simulate_morphology_files(
     "ct.nii.gz", "bone_mask.nii.gz",
-    pattern="wedge_intact", seed=20261029,
-    fragment_shifts_xyz={3: [1, 0, 0]},
-    fragment_rotations_deg={3: [0, 0, 4]},
+    pattern="wedge_fragmented", local_fragments=2, seed=20261029,
+    motion_scale=0, rotation_scale=0,
+    fragment_shifts_xyz={3: [-4, -2, 0]},
+    fragment_rotations_deg={3: [0, 12, 0]},
+    max_rotation_deg=15,
 )
 ```
 
@@ -81,14 +83,32 @@ result = simulate_morphology_files(
 
 [全部6份源骨对照与迁移记录](docs/MORPHOLOGY_TRANSFER.md)；[逐例参数和诊断](demo_results/morphology_transfer_summary.json)。胫骨采用相同形态规则，不赋予股骨32系列临床分型标签。
 
+### 指定骨块移动
+
+选择3号小骨块进行平移、旋转或组合调整，其余骨块保持原位。下面使用同一例骨骼，分别展示整体和断口局部。
+
+![指定3号骨块的平移和旋转](docs/images/fragment_controls.png)
+
+### 分割结果
+
+同时输出骨骼二值mask与逐骨块ID标签，可与模拟CT直接叠加查看。
+
+![模拟CT、骨骼mask、骨块ID及叠加](docs/images/segmentation_outputs.png)
+
 ## 输出文件
 
-- `simulated_ct.nii.gz`：带周围组织灰度的模拟CT。
-- `fragment_labels.nii.gz`、`bone_mask.nii.gz`：移动后的骨块和骨骼标签。
-- `source_crack_mask.nii.gz`：移动前的源裂隙。
-- `image_confidence.nii.gz`：逐体素灰度支持信息。
-- `tissue_synthesis_mask.nii.gz`：原骨移走后估计的组织区域。
-- `result.npz`、`metadata.json`：全部数组、参数、实际变换和几何评分。
+| 输出 | 内容 |
+|---|---|
+| `simulated_ct.nii.gz` | 带周围组织灰度的模拟CT |
+| `bone_mask.nii.gz` | 骨骼二值分割mask |
+| `fragment_labels.nii.gz` | 逐骨块分割mask，0为背景，正整数为骨块ID |
+| `source_crack_mask.nii.gz` | 移位前源骨中的裂隙mask |
+| `result.npz` 中的 `gap`、`fracture_surface` | 移位后的间隙mask、骨折面mask |
+| `tissue_synthesis_mask.nii.gz` | 组织图像填补区域mask |
+| `image_confidence.nii.gz` | 逐体素灰度支持信息 |
+| `result.npz`、`metadata.json` | 全部数组、参数、实际变换和评分 |
+
+CT、骨骼mask与骨块标签使用同一原生尺寸和空间坐标。[完整输出说明](docs/OUTPUTS.md)。
 
 NIfTI图像可直接在3D Slicer / ITK-SNAP中打开。评分随结果返回，不作为失败门槛；评分不是临床真实性概率。体素开缝后可能有少量离散岛，结果中保留并记录。
 

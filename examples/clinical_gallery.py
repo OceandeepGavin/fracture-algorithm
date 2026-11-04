@@ -67,8 +67,8 @@ def render_case(result,source_gray,source_bone,a,out,*,render_ct=True):
     center=np.argwhere(source_bone).mean(0)@a[:3,:3].T+a[:3,3]
     v,f=mesh(source_bone)
     if np.linalg.det(a[:3,:3])<0:f=f[:,::-1]
-    original=[(v@a[:3,:3].T+a[:3,3]-center,f,(71,198,119))]
-    palettes=[(255,155,193),(237,87,150),(255,186,213),(216,64,130),(246,120,179),(197,76,145),(255,139,199)]
+    original=[(v@a[:3,:3].T+a[:3,3]-center,f,(238,229,211))]
+    palettes=[(71,198,119),(71,198,119),(255,155,193),(237,87,150),(255,186,213),(216,64,130),(246,120,179)]
     after=[];colored=[]
     for lab in np.unique(before[before>0]):
         v,f=mesh(before==lab)
@@ -78,7 +78,7 @@ def render_case(result,source_gray,source_bone,a,out,*,render_ct=True):
             M=np.array(transforms[str(lab)]['source_to_target_voxel']);v=v@M[:3,:3].T+M[:3,3]
         else:v=v+np.array(result['trace']['integer_shifts_xyz'][str(lab)])
         world=v@a[:3,:3].T+a[:3,3]-center
-        after.append((world,f,(245,126,174)));colored.append((world,f,palettes[(lab-1)%len(palettes)]))
+        after.append((world,f,palettes[(lab-1)%len(palettes)]));colored.append((world,f,palettes[(lab-1)%len(palettes)]))
     for yaw,name in [(.34,'bone'),(1.48,'bone_side')]:
         points=np.concatenate([project(v,yaw)[:,:2] for v,_,_ in original+after]);bounds=(points.min(0),points.max(0))
         surface_image(after,yaw=yaw,bounds=bounds).save(out/(name+'.png'))

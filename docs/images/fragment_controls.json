@@ -1,0 +1,110 @@
+[
+  {
+    "name": "aligned",
+    "title": "原位",
+    "selected_fragment_id": 3,
+    "requested_shift_xyz": [
+      0,
+      0,
+      0
+    ],
+    "requested_rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "actual_shift_xyz": [
+      0,
+      0,
+      0
+    ],
+    "actual_rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "other_fragments_stationary": true,
+    "same_source_partition": true
+  },
+  {
+    "name": "translated",
+    "title": "仅平移3号块",
+    "selected_fragment_id": 3,
+    "requested_shift_xyz": [
+      -4,
+      -2,
+      0
+    ],
+    "requested_rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "actual_shift_xyz": [
+      -4,
+      -2,
+      0
+    ],
+    "actual_rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "other_fragments_stationary": true,
+    "same_source_partition": true
+  },
+  {
+    "name": "rotated",
+    "title": "仅旋转3号块",
+    "selected_fragment_id": 3,
+    "requested_shift_xyz": [
+      0,
+      0,
+      0
+    ],
+    "requested_rotation_deg": [
+      0,
+      12,
+      0
+    ],
+    "actual_shift_xyz": [
+      0,
+      0,
+      0
+    ],
+    "actual_rotation_deg": [
+      0.0,
+      12.0,
+      0.0
+    ],
+    "other_fragments_stationary": true,
+    "same_source_partition": true
+  },
+  {
+    "name": "combined",
+    "title": "平移 + 旋转3号块",
+    "selected_fragment_id": 3,
+    "requested_shift_xyz": [
+      -4,
+      -2,
+      0
+    ],
+    "requested_rotation_deg": [
+      0,
+      12,
+      0
+    ],
+    "actual_shift_xyz": [
+      -4,
+      -2,
+      0
+    ],
+    "actual_rotation_deg": [
+      0.0,
+      12.0,
+      0.0
+    ],
+    "other_fragments_stationary": true,
+    "same_source_partition": true
+  }
+]

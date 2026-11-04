@@ -77,3 +77,11 @@ fracture-morphology --ct ct.nii.gz --mask bone_mask.nii.gz --output output_case 
 先排除源骨边缘约1.5个最小体素间距的皮质灰度污染，再从同一CT附近已观测软组织选取小块残差纹理，重叠加权融合到连续低频背景，最后更新局部软组织形变。移动后的骨块灰度不被组织填补覆盖。远离局部影响区的观测CT保持不变。
 
 `tissue_synthesis_mask.nii.gz`标出估计的组织，便于后续使用时区分真实观测与合成填补；它不是移位前无法观测软组织的真实复原。元数据记录donor_patch_count、纹理供体灰度范围和重建方法。
+
+## 分割标签与骨块控制示例
+
+[骨骼、骨块、骨折面及间隙mask说明](OUTPUTS.md)。
+
+![指定骨块平移与旋转](images/fragment_controls.png)
+
+示例脚本：`examples/fragment_control_gallery.py`；四幅图采用同一原生CT、同一骨块分区，只对3号骨块分别施加整数平移、XYZ旋转或组合变换。图中参数来自保存的实际变换，其他骨块保持原位。
