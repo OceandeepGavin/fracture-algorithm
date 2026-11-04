@@ -107,30 +107,15 @@ python -m unittest discover -s tests
 
 外力冲击接口**仍在优化**，包括材料参数、碎裂形态与 CT 图像重建，当前作为实验性接口保留：[冲击动力学](docs/IMPACT.md)、[相对灰度材料模式](docs/RELATIVE_GRAY.md)。
 
-## Citation
+## 引用本仓库
 
-```bibtex
-@article{zeng2024bidirectional,
-  author  = {Zeng, Bolun and Wang, Huixiang and Tao, Xingguang and
-             Shi, Haochen and Joskowicz, Leo and Chen, Xiaojun},
-  title   = {A bidirectional framework for fracture simulation and deformation-based restoration prediction in pelvic fracture surgical planning},
-  journal = {Medical Image Analysis},
-  year    = {2024},
-  volume  = {97},
-  pages   = {103267},
-  doi     = {10.1016/j.media.2024.103267}
-}
+通过仓库页面右侧的 **Cite this repository** 获取APA或BibTeX格式，引用元数据见 [CITATION.cff](CITATION.cff)。
 
-@article{zhao2026pelvic,
-  author  = {Zhao, Xirui and Xiao, Deqiang and Zhang, Teng and Shao, Long and
-             Ai, Danni and Fan, Jingfan and Fu, Tianyu and Lin, Yucong and
-             Song, Hong and Wang, Junqiang and Yang, Jian},
-  title   = {Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference},
-  journal = {IEEE Transactions on Medical Imaging},
-  year    = {2026},
-  volume  = {45},
-  number  = {4},
-  pages   = {1352--1368},
-  doi     = {10.1109/TMI.2025.3621670}
-}
-```
+## 参考文献
+
+1. Zeng B, Wang H, Tao X, Shi H, Joskowicz L, Chen X. A bidirectional framework for fracture simulation and deformation-based restoration prediction in pelvic fracture surgical planning. *Medical Image Analysis*. 2024;97:103267. [DOI:10.1016/j.media.2024.103267](https://doi.org/10.1016/j.media.2024.103267).
+2. Zhao X, Xiao D, Zhang T, et al. Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference. *IEEE Transactions on Medical Imaging*. 2026;45(4):1352-1368. [DOI:10.1109/TMI.2025.3621670](https://doi.org/10.1109/TMI.2025.3621670).
+3. Meinberg EG, Agel J, Roberts CS, Karam MD, Kellam JF. Fracture and Dislocation Classification Compendium-2018. *Journal of Orthopaedic Trauma*. 2018;32(Suppl 1):S1-S170. [DOI:10.1097/BOT.0000000000001063](https://doi.org/10.1097/BOT.0000000000001063).
+4. Giannoudis PV, Pape HC, Schütz M. *AO Surgery Reference: Femoral shaft*. AO Foundation. [官方形态定义](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/femoral-shaft). 访问日期：2026-11-04.
+
+[各骨折形态的官方定义](docs/REFERENCES.md#骨折形态定义) · [BibTeX](docs/references.bib)

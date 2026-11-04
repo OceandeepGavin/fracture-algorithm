@@ -1,41 +1,13 @@
 cff-version: 1.2.0
-message: Please cite the following papers.
-title: Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference
-authors: &id001
-- family-names: Zhao
-  given-names: Xirui
-- family-names: Xiao
-  given-names: Deqiang
-- family-names: Zhang
-  given-names: Teng
-- family-names: Shao
-  given-names: Long
-- family-names: Ai
-  given-names: Danni
-- family-names: Fan
-  given-names: Jingfan
-- family-names: Fu
-  given-names: Tianyu
-- family-names: Lin
-  given-names: Yucong
-- family-names: Song
-  given-names: Hong
-- family-names: Wang
-  given-names: Junqiang
-- family-names: Yang
-  given-names: Jian
-preferred-citation:
-  type: article
-  title: Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference
-  authors: *id001
-  journal: IEEE Transactions on Medical Imaging
-  year: 2026
-  volume: 45
-  issue: 4
-  start: 1352
-  end: 1368
-  doi: 10.1109/TMI.2025.3621670
-  url: https://doi.org/10.1109/TMI.2025.3621670
+message: 如需引用本仓库，请使用以下仓库信息。相关研究资料列于参考文献。
+title: fracture-algorithm
+authors:
+- name: OceandeepGavin
+type: software
+version: 0.9.0
+date-released: '2026-11-03'
+repository-code: https://github.com/OceandeepGavin/fracture-algorithm
+url: https://github.com/OceandeepGavin/fracture-algorithm
 references:
 - type: article
   title: A bidirectional framework for fracture simulation and deformation-based restoration
@@ -59,3 +31,57 @@ references:
   start: 103267
   doi: 10.1016/j.media.2024.103267
   url: https://doi.org/10.1016/j.media.2024.103267
+- type: article
+  title: Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference
+  authors:
+  - family-names: Zhao
+    given-names: Xirui
+  - family-names: Xiao
+    given-names: Deqiang
+  - family-names: Zhang
+    given-names: Teng
+  - family-names: Shao
+    given-names: Long
+  - family-names: Ai
+    given-names: Danni
+  - family-names: Fan
+    given-names: Jingfan
+  - family-names: Fu
+    given-names: Tianyu
+  - family-names: Lin
+    given-names: Yucong
+  - family-names: Song
+    given-names: Hong
+  - family-names: Wang
+    given-names: Junqiang
+  - family-names: Yang
+    given-names: Jian
+  journal: IEEE Transactions on Medical Imaging
+  year: 2026
+  volume: 45
+  issue: 4
+  start: 1352
+  end: 1368
+  doi: 10.1109/TMI.2025.3621670
+  url: https://doi.org/10.1109/TMI.2025.3621670
+- type: article
+  title: Fracture and Dislocation Classification Compendium-2018
+  authors:
+  - family-names: Meinberg
+    given-names: Eric G.
+  - family-names: Agel
+    given-names: Julie
+  - family-names: Roberts
+    given-names: Craig S.
+  - family-names: Karam
+    given-names: Matthew D.
+  - family-names: Kellam
+    given-names: James F.
+  journal: Journal of Orthopaedic Trauma
+  year: 2018
+  volume: 32
+  issue: Suppl 1
+  start: S1
+  end: S170
+  doi: 10.1097/BOT.0000000000001063
+  url: https://doi.org/10.1097/BOT.0000000000001063
