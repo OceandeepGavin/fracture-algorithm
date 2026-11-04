@@ -21,7 +21,7 @@ CT重建：排除原皮质骨边缘污染，使用附近已观测软组织的小
 
 六个源CT哈希不同，但供体独立性未知；均来自同一64×64×128预处理缓存。类别依据既有source_selection及audit_only_test_source_selection核对，F_101_1和F_T_103_1保持测试/审计属性；本轮仅固定参数生成观察，未拟合模型权重。腓骨尚未实测。
 
-![原骨、模拟骨与CT](images/morphology_transfer.png)
+![原骨、模拟骨与CT](images/morphology_cases_compact.png)
 
 [逐例参数、文件哈希和诊断JSON](../demo_results/morphology_transfer_summary.json)。
 

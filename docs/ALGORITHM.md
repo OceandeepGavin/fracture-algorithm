@@ -1,5 +1,7 @@
 # 算法说明 · v0.6.0
 
+BDRD原方法来源：Zeng B, et al. *Medical Image Analysis*, 2024;97:103267，上海交通大学陈小军团队。[DOI:10.1016/j.media.2024.103267](https://doi.org/10.1016/j.media.2024.103267)。完整引用见 [CITATION.md](CITATION.md)。
+
 ## 默认局部碎块配方（recipe=6）
 
 1. 原始 BDRD 函数组合骨内距离、灰度归一化与固定 seed 的随机系数，再做分水岭。

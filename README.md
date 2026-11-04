@@ -2,6 +2,8 @@
 
 输入 **原始 CT＋单根目标骨 mask**，按灰度 / BDRD 与指定骨折形态生成**带周围组织灰度的模拟 CT**、骨块标签、裂隙和评分。新增形态接口不调用力学、外力或冲击求解器。
 
+**接口状态：当前推荐使用非力学形态模拟接口；外力驱动／冲击动力学接口仍在优化，作为实验性接口保留。**
+
 ## 下载与安装
 
 [v0.9.0 发布页](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.9.0)，仓库保持 **Private**。
@@ -73,7 +75,9 @@ result = simulate_morphology_files(
 
 3例股骨＋3例胫骨，固定参数各生成七类形态，共42组；另有4组重采样 / 轴重排技术测试。42组均输出有限值CT，实际位移、旋转、重叠和包络诊断见迁移记录。六份源数据使用相同预处理网格，供体独立性未核实；腓骨尚未测试。
 
-![原骨、模拟骨及CT对照](docs/images/morphology_preview.png)
+![6例股骨与胫骨：原骨、模拟骨、原CT和模拟CT](docs/images/morphology_cases_compact.png)
+
+六例采用不同形态：斜形、螺旋、完整／碎裂楔形、完整／碎裂节段。[查看高清图](docs/images/morphology_cases_compact.png)。
 
 [全部6份源骨对照与迁移记录](docs/MORPHOLOGY_TRANSFER.md)；[逐例参数和诊断](demo_results/morphology_transfer_summary.json)。胫骨采用相同形态规则，不赋予股骨32系列临床分型标签。
 
@@ -101,4 +105,16 @@ python -m unittest discover -s tests
 
 原有BDRD `simulate` / `simulate_files` 接口继续保留：[原接口使用说明](docs/USAGE.md)、[旋转说明](docs/ROTATION.md)。
 
-外力冲击接口独立调用：[冲击动力学](docs/IMPACT.md)、[相对灰度材料模式](docs/RELATIVE_GRAY.md)。上述力学接口与本版本的 `simulate_morphology` 使用方式分开。
+外力冲击接口**仍在优化**，包括材料参数、碎裂形态与 CT 图像重建，当前作为实验性接口保留：[冲击动力学](docs/IMPACT.md)、[相对灰度材料模式](docs/RELATIVE_GRAY.md)。
+
+## 引用
+
+**BDRD原方法来自Zeng等（上海交通大学陈小军团队）的MIA 2024论文。** 使用时请首先引用该论文，同时引用相关TMI研究并注明软件版本：
+
+> Zeng B, Wang H, Tao X, Shi H, Joskowicz L, Chen X. A bidirectional framework for fracture simulation and deformation-based restoration prediction in pelvic fracture surgical planning. *Medical Image Analysis*. 2024;97:103267. [doi:10.1016/j.media.2024.103267](https://doi.org/10.1016/j.media.2024.103267).
+
+> Zhao X, Xiao D, Zhang T, et al. Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference. *IEEE Transactions on Medical Imaging*. 2026;45(4):1352-1368. [doi:10.1109/TMI.2025.3621670](https://doi.org/10.1109/TMI.2025.3621670).
+
+软件引用：OceandeepGavin. *Fracture Algorithm: BDRD Morphology and CT Synthesis*. Version 0.9.0. 2026. [GitHub](https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.9.0).
+
+[完整引用、BibTeX 与形态参考来源](docs/CITATION.md)；[机器可读引用信息](CITATION.cff)。BDRD原方法归属上述MIA论文；本仓库在既有实现基础上增加长骨形态、图像填补及独立的实验性外力接口。

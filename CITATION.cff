@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+message: Please cite Zeng et al. (2024) for the original BDRD method, Zhao et al.
+  (2026) for the related shape-intensity work, and the software version used. See
+  docs/CITATION.md.
+type: software
+title: 'Fracture Algorithm: BDRD Morphology and CT Synthesis'
+authors:
+- name: OceandeepGavin
+repository-code: https://github.com/OceandeepGavin/fracture-algorithm
+url: https://github.com/OceandeepGavin/fracture-algorithm/releases/tag/v0.9.0
+version: 0.9.0
+date-released: '2026-11-03'
+preferred-citation:
+  type: article
+  title: A bidirectional framework for fracture simulation and deformation-based restoration
+    prediction in pelvic fracture surgical planning
+  authors:
+  - family-names: Zeng
+    given-names: Bolun
+  - family-names: Wang
+    given-names: Huixiang
+  - family-names: Tao
+    given-names: Xingguang
+  - family-names: Shi
+    given-names: Haochen
+  - family-names: Joskowicz
+    given-names: Leo
+  - family-names: Chen
+    given-names: Xiaojun
+  journal: Medical Image Analysis
+  year: 2024
+  volume: 97
+  start: 103267
+  doi: 10.1016/j.media.2024.103267
+  url: https://doi.org/10.1016/j.media.2024.103267
+references:
+- type: article
+  title: Pelvic Fracture Reduction Planning via Joint Shape-Intensity Reference
+  authors:
+  - family-names: Zhao
+    given-names: Xirui
+  - family-names: Xiao
+    given-names: Deqiang
+  - family-names: Zhang
+    given-names: Teng
+  - family-names: Shao
+    given-names: Long
+  - family-names: Ai
+    given-names: Danni
+  - family-names: Fan
+    given-names: Jingfan
+  - family-names: Fu
+    given-names: Tianyu
+  - family-names: Lin
+    given-names: Yucong
+  - family-names: Song
+    given-names: Hong
+  - family-names: Wang
+    given-names: Junqiang
+  - family-names: Yang
+    given-names: Jian
+  journal: IEEE Transactions on Medical Imaging
+  year: 2026
+  volume: 45
+  issue: 4
+  start: 1352
+  end: 1368
+  doi: 10.1109/TMI.2025.3621670
+  url: https://doi.org/10.1109/TMI.2025.3621670

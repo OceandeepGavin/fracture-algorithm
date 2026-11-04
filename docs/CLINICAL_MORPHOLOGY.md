@@ -1,5 +1,7 @@
 # 按临床形态控制的 BDRD 骨折模拟
 
+BDRD原方法来源：Zeng B, et al. *Medical Image Analysis*, 2024;97:103267，上海交通大学陈小军团队。[DOI:10.1016/j.media.2024.103267](https://doi.org/10.1016/j.media.2024.103267)。完整引用见 [CITATION.md](CITATION.md)。
+
 v0.9.0 接口 `fracture_algorithm.morphology`，输入 CT 和单根目标骨 mask，生成七种股骨干形态目标，保留周围组织灰度。此接口不调用力学、冲击或材料求解器。
 
 安装：`python -m pip install ./fracture_algorithm-0.9.0-py3-none-any.whl`。代码版解压后运行 `python -m pip install -e .`。图像展示脚本另外需要 `python -m pip install ".[figures]"`。

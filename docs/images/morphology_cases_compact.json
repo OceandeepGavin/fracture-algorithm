@@ -1,0 +1,44 @@
+[
+  {
+    "case": "F_100_1",
+    "pattern": "oblique",
+    "actual_fragments": 2,
+    "image_reconstruction": "local_soft_tissue_exemplar_residual_v1",
+    "source": "existing generated result; identical crop for each paired view"
+  },
+  {
+    "case": "F_101_1",
+    "pattern": "spiral",
+    "actual_fragments": 2,
+    "image_reconstruction": "local_soft_tissue_exemplar_residual_v1",
+    "source": "existing generated result; identical crop for each paired view"
+  },
+  {
+    "case": "F_110_1",
+    "pattern": "wedge_fragmented",
+    "actual_fragments": 4,
+    "image_reconstruction": "local_soft_tissue_exemplar_residual_v1",
+    "source": "existing generated result; identical crop for each paired view"
+  },
+  {
+    "case": "F_T_103_1",
+    "pattern": "wedge_intact",
+    "actual_fragments": 3,
+    "image_reconstruction": "local_soft_tissue_exemplar_residual_v1",
+    "source": "existing generated result; identical crop for each paired view"
+  },
+  {
+    "case": "F_T_104_2",
+    "pattern": "segmental_fragmented",
+    "actual_fragments": 5,
+    "image_reconstruction": "local_soft_tissue_exemplar_residual_v1",
+    "source": "existing generated result; identical crop for each paired view"
+  },
+  {
+    "case": "F_T_138_1",
+    "pattern": "segmental_intact",
+    "actual_fragments": 3,
+    "image_reconstruction": "local_soft_tissue_exemplar_residual_v1",
+    "source": "existing generated result; identical crop for each paired view"
+  }
+]
